@@ -1,0 +1,3 @@
+# third-party Fortran, unchanged from netlib
+original/** linguist-vendored
+third_party/** linguist-vendored
