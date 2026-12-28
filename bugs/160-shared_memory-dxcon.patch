@@ -1,0 +1,20 @@
+kind: shared_memory
+routine: dxcon
+change: l and l2 swapped
+--- a/extended_range.f90
++++ b/extended_range.f90
+@@ -415,12 +415,12 @@
+     if (icase == 1) then
+       if (.not. abs(x) < 1.0_dp) then
+         x = x/radixl
+-        ix = ix + l
++        ix = ix + l2
+       end if
+     else
+       if (.not. abs(x) >= 1.0_dp) then
+         x = x*radixl
+-        ix = ix - l
++        ix = ix - l2
+       end if
+     end if
+     i = log10(abs(x))/dlg10r

@@ -1,0 +1,15 @@
+kind: wrong_type
+routine: dxset
+change: nb: integer -> integer(2)
+--- a/extended_range.f90
++++ b/extended_range.f90
+@@ -23,7 +23,8 @@
+                                         493, 26, 768, 189, 881, 462, 108, 541, 310, 428]
+     integer, save :: iflag = 0
+     integer :: lgtemp(20)
+-    integer :: iradx, nrdplc, iminex, imaxex, nbitsx, log2r, lx, nb, np1, ic, it, i, ii, j, k, kk, lg102x
++    integer :: iradx, nrdplc, iminex, imaxex, nbitsx, log2r, lx, np1, ic, it, i, ii, j, k, kk, lg102x
++    integer(2) :: nb
+     real(dp) :: dzerox
+ 
+     ierror = 0

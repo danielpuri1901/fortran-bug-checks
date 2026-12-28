@@ -1,0 +1,14 @@
+kind: single_precision
+routine: dgamln
+change: _dp lost: if (.not. fz > 0.0_dp) then
+--- a/log_gamma.f90
++++ b/log_gamma.f90
+@@ -71,7 +71,7 @@
+     if (.not. z > 101.0_dp) then
+       nz = z
+       fz = z - nz
+-      if (.not. fz > 0.0_dp) then
++      if (.not. fz > 0.0) then
+         if (nz <= 100) then
+           dgamln = gln(nz)
+           return

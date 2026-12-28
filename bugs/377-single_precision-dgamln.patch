@@ -1,0 +1,14 @@
+kind: single_precision
+routine: dgamln
+change: _dp lost: dgamln = zdmy*(tlg - 1.0_dp) - log(zp) + 0.5_dp*(con - tlg) 
+--- a/log_gamma.f90
++++ b/log_gamma.f90
+@@ -118,7 +118,7 @@
+       zp = zp*(z + (i - 1))
+     end do
+     tlg = log(zdmy)
+-    dgamln = zdmy*(tlg - 1.0_dp) - log(zp) + 0.5_dp*(con - tlg) + s
++    dgamln = zdmy*(tlg - 1.0) - log(zp) + 0.5*(con - tlg) + s
+   end function
+ 
+ end module

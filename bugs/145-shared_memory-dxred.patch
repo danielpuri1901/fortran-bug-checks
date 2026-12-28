@@ -1,0 +1,23 @@
+kind: shared_memory
+routine: dxred
+change: radix and radixl swapped
+--- a/extended_range.f90
++++ b/extended_range.f90
+@@ -308,7 +308,7 @@
+           xa = xa*rad2l
+           ixa1 = ixa1 + 1
+         end do
+-        xa = xa/radix**ixa2
++        xa = xa/radixl**ixa2
+         if (ixa1 /= 0) then
+           do i = 1, ixa1
+             if (xa < 1.0_dp) return
+@@ -320,7 +320,7 @@
+           xa = xa/rad2l
+           ixa1 = ixa1 + 1
+         end do
+-        xa = xa*radix**ixa2
++        xa = xa*radixl**ixa2
+         if (ixa1 /= 0) then
+           do i = 1, ixa1
+             if (xa > 1.0_dp) return

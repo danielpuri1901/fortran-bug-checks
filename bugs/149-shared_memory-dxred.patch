@@ -1,0 +1,16 @@
+kind: shared_memory
+routine: dxred
+change: l2 and kmax swapped
+--- a/extended_range.f90
++++ b/extended_range.f90
+@@ -301,8 +301,8 @@
+     xa = abs(x)
+     if (ix /= 0) then
+       ixa = abs(ix)
+-      ixa1 = ixa/l2
+-      ixa2 = mod(ixa, l2)
++      ixa1 = ixa/kmax
++      ixa2 = mod(ixa, kmax)
+       if (ix < 0) then
+         do while (.not. xa > 1.0_dp)
+           xa = xa*rad2l

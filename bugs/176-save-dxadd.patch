@@ -1,0 +1,23 @@
+kind: save
+routine: dxadd
+change: nmax = 1 becomes an initial value
+--- a/extended_range.f90
++++ b/extended_range.f90
+@@ -130,7 +130,8 @@
+     integer, intent(inout) :: iz
+     integer, intent(out) :: ierror
+     real(dp) :: s, t
+-    integer :: i, i1, i2, is, j, shift, nmax, k
++    integer :: i, i1, i2, is, j, shift, k
++    integer :: nmax = 1
+ 
+     ierror = 0
+     sum: block
+@@ -211,7 +212,6 @@
+       ! t is shifted; now shift s left by the remaining j
+       if (j /= 0) then
+         if (abs(s) >= 1.0_dp) then
+-          nmax = 1
+         else if (radixl*abs(s) >= 1.0_dp) then
+           nmax = 2
+         else

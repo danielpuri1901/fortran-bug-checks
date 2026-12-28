@@ -1,0 +1,14 @@
+kind: limit
+routine: dxred
+change: if (ix <= 0) then
+--- a/extended_range.f90
++++ b/extended_range.f90
+@@ -303,7 +303,7 @@
+       ixa = abs(ix)
+       ixa1 = ixa/l2
+       ixa2 = mod(ixa, l2)
+-      if (ix < 0) then
++      if (ix <= 0) then
+         do while (.not. xa > 1.0_dp)
+           xa = xa*rad2l
+           ixa1 = ixa1 + 1

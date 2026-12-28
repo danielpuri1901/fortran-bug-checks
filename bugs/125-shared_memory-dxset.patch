@@ -1,0 +1,13 @@
+kind: shared_memory
+routine: dxset
+change: local copy of nlg102
+--- a/extended_range.f90
++++ b/extended_range.f90
+@@ -25,6 +25,7 @@
+     integer :: lgtemp(20)
+     integer :: iradx, nrdplc, iminex, imaxex, nbitsx, log2r, lx, nb, np1, ic, it, i, ii, j, k, kk, lg102x
+     real(dp) :: dzerox
++    integer :: nlg102
+ 
+     ierror = 0
+     if (iflag /= 0) return

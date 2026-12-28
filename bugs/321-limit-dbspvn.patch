@@ -1,0 +1,14 @@
+kind: limit
+routine: dbspvn
+change: if (iwork > jhigh) return
+--- a/bsplines.f90
++++ b/bsplines.f90
+@@ -32,7 +32,7 @@
+     if (index == 1) then
+       iwork = 1
+       vnikx(1) = 1.0_dp
+-      if (iwork >= jhigh) return
++      if (iwork > jhigh) return
+     end if
+ 
+     ! work(i) = deltap(i), work(k+i) = deltam(i)

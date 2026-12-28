@@ -1,0 +1,14 @@
+kind: limit
+routine: dxred
+change: do i = 1, ixa1 - 1
+--- a/extended_range.f90
++++ b/extended_range.f90
+@@ -310,7 +310,7 @@
+         end do
+         xa = xa/radix**ixa2
+         if (ixa1 /= 0) then
+-          do i = 1, ixa1
++          do i = 1, ixa1 - 1
+             if (xa < 1.0_dp) return
+             xa = xa/rad2l
+           end do

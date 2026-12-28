@@ -1,0 +1,14 @@
+kind: limit
+routine: dbspvn
+change: if (x < t(ileft) .or. x >= t(ileft + 1)) then
+--- a/bsplines.f90
++++ b/bsplines.f90
+@@ -25,7 +25,7 @@
+       call xermsg('SLATEC', 'DBSPVN', 'INDEX IS NOT 1 OR 2', 2, 1)
+       return
+     end if
+-    if (x < t(ileft) .or. x > t(ileft + 1)) then
++    if (x < t(ileft) .or. x >= t(ileft + 1)) then
+       call xermsg('SLATEC', 'DBSPVN', 'X DOES NOT SATISFY T(ILEFT).LE.X.LE.T(ILEFT+1)', 2, 1)
+       return
+     end if

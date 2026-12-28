@@ -1,0 +1,14 @@
+kind: limit
+routine: dxc210
+change: if (ka1 > m) then
+--- a/extended_range.f90
++++ b/extended_range.f90
+@@ -354,7 +354,7 @@
+     ka = abs(k)
+     ka1 = ka/m
+     ka2 = mod(ka, m)
+-    if (ka1 >= m) then
++    if (ka1 > m) then
+       call xermsg('SLATEC', 'DXC210', 'K too large', 208, 1)
+       ierror = 208
+       return

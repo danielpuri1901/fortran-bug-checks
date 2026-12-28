@@ -1,0 +1,14 @@
+kind: single_precision
+routine: dgamln
+change: _dp lost: dgamln = z*(tlg - 1.0_dp) + 0.5_dp*(con - tlg) + s
+--- a/log_gamma.f90
++++ b/log_gamma.f90
+@@ -109,7 +109,7 @@
+     end if
+     if (zinc == 0.0_dp) then
+       tlg = log(z)
+-      dgamln = z*(tlg - 1.0_dp) + 0.5_dp*(con - tlg) + s
++      dgamln = z*(tlg - 1.0) + 0.5*(con - tlg) + s
+       return
+     end if
+     zp = 1.0_dp

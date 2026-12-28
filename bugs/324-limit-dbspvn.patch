@@ -1,0 +1,14 @@
+kind: limit
+routine: dbspvn
+change: if (iwork > jhigh) exit
+--- a/bsplines.f90
++++ b/bsplines.f90
+@@ -51,7 +51,7 @@
+       end do
+       vnikx(jp1) = vmprev
+       iwork = jp1
+-      if (iwork >= jhigh) exit
++      if (iwork > jhigh) exit
+     end do
+   end subroutine
+ 

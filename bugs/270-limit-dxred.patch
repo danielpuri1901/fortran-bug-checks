@@ -1,0 +1,14 @@
+kind: limit
+routine: dxred
+change: if (xa >= rad2l) return
+--- a/extended_range.f90
++++ b/extended_range.f90
+@@ -329,7 +329,7 @@
+         end if
+       end if
+     end if
+-    if (xa > rad2l) return
++    if (xa >= rad2l) return
+     if (.not. xa > 1.0_dp) then
+       if (rad2l*xa < 1.0_dp) return
+     end if

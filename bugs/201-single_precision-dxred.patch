@@ -1,0 +1,14 @@
+kind: single_precision
+routine: dxred
+change: _dp lost: if (xa > 1.0_dp) return
+--- a/extended_range.f90
++++ b/extended_range.f90
+@@ -323,7 +323,7 @@
+         xa = xa*radix**ixa2
+         if (ixa1 /= 0) then
+           do i = 1, ixa1
+-            if (xa > 1.0_dp) return
++            if (xa > 1.0) return
+             xa = xa*rad2l
+           end do
+         end if

@@ -1,0 +1,45 @@
+kind: shared_memory
+routine: dxred
+change: rad2l and dlg10r swapped
+--- a/extended_range.f90
++++ b/extended_range.f90
+@@ -305,33 +305,33 @@
+       ixa2 = mod(ixa, l2)
+       if (ix < 0) then
+         do while (.not. xa > 1.0_dp)
+-          xa = xa*rad2l
++          xa = xa*dlg10r
+           ixa1 = ixa1 + 1
+         end do
+         xa = xa/radix**ixa2
+         if (ixa1 /= 0) then
+           do i = 1, ixa1
+             if (xa < 1.0_dp) return
+-            xa = xa/rad2l
++            xa = xa/dlg10r
+           end do
+         end if
+       else
+         do while (.not. xa < 1.0_dp)
+-          xa = xa/rad2l
++          xa = xa/dlg10r
+           ixa1 = ixa1 + 1
+         end do
+         xa = xa*radix**ixa2
+         if (ixa1 /= 0) then
+           do i = 1, ixa1
+             if (xa > 1.0_dp) return
+-            xa = xa*rad2l
++            xa = xa*dlg10r
+           end do
+         end if
+       end if
+     end if
+-    if (xa > rad2l) return
++    if (xa > dlg10r) return
+     if (.not. xa > 1.0_dp) then
+-      if (rad2l*xa < 1.0_dp) return
++      if (dlg10r*xa < 1.0_dp) return
+     end if
+     x = sign(xa, x)
+     ix = 0

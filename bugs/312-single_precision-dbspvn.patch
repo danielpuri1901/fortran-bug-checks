@@ -1,0 +1,14 @@
+kind: single_precision
+routine: dbspvn
+change: _dp lost: vnikx(1) = 1.0_dp
+--- a/bsplines.f90
++++ b/bsplines.f90
+@@ -31,7 +31,7 @@
+     end if
+     if (index == 1) then
+       iwork = 1
+-      vnikx(1) = 1.0_dp
++      vnikx(1) = 1.0
+       if (iwork >= jhigh) return
+     end if
+ 

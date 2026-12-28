@@ -1,0 +1,14 @@
+kind: limit
+routine: dxadd
+change: if (i <= 0) then
+--- a/extended_range.f90
++++ b/extended_range.f90
+@@ -174,7 +174,7 @@
+         exit sum
+       end if
+       ! (s,is) is the operand with the larger auxiliary index, t the other one
+-      if (i < 0) then
++      if (i <= 0) then
+         s = y
+         is = iy
+         t = x

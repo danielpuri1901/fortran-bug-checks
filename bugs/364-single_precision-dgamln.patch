@@ -1,0 +1,14 @@
+kind: single_precision
+routine: dgamln
+change: _dp lost: if (z <= 0.0_dp) then
+--- a/log_gamma.f90
++++ b/log_gamma.f90
+@@ -63,7 +63,7 @@
+     integer :: i, i1m, k, mz, nz
+ 
+     ierr = 0
+-    if (z <= 0.0_dp) then
++    if (z <= 0.0) then
+       dgamln = d1mach(2)
+       ierr = 1
+       return

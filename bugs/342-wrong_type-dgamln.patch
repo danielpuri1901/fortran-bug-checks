@@ -1,0 +1,15 @@
+kind: wrong_type
+routine: dgamln
+change: k: integer -> integer(2)
+--- a/log_gamma.f90
++++ b/log_gamma.f90
+@@ -60,7 +60,8 @@
+     ! log(2*pi)
+     real(dp), parameter :: con = 1.83787706640934548e+00_dp
+     real(dp) :: fln, fz, rln, s, tlg, trm, tst, t1, wdtol, zdmy, zinc, zm, zmin, zp, zsq
+-    integer :: i, i1m, k, mz, nz
++    integer :: i, i1m, mz, nz
++    integer(2) :: k
+ 
+     ierr = 0
+     if (z <= 0.0_dp) then

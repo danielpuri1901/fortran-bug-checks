@@ -1,0 +1,14 @@
+kind: limit
+routine: dintrv
+change: if (x > xt(ilo)) then
+--- a/bsplines.f90
++++ b/bsplines.f90
+@@ -96,7 +96,7 @@
+         end if
+         ihi = lxt
+       else
+-        if (x >= xt(ilo)) then
++        if (x > xt(ilo)) then
+           mflag = 0
+           ileft = ilo
+           return

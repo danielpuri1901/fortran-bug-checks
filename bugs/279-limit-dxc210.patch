@@ -1,0 +1,14 @@
+kind: limit
+routine: dxc210
+change: if (k >= 0) then
+--- a/extended_range.f90
++++ b/extended_range.f90
+@@ -385,7 +385,7 @@
+       ja = ka*lg102(1) + ic
+     end if
+     z = z/m
+-    if (k > 0) then
++    if (k >= 0) then
+       j = ja + 1
+       z = 10.0_dp**(z - 1.0_dp)
+     else

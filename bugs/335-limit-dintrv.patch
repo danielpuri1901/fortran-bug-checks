@@ -1,0 +1,14 @@
+kind: limit
+routine: dintrv
+change: if (x <= xt(1)) then
+--- a/bsplines.f90
++++ b/bsplines.f90
+@@ -110,7 +110,7 @@
+           istep = istep*2
+         end do
+         ilo = 1
+-        if (x < xt(1)) then
++        if (x <= xt(1)) then
+           mflag = -1
+           ileft = 1
+           return

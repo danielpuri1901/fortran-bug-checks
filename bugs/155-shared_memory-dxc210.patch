@@ -1,0 +1,13 @@
+kind: shared_memory
+routine: dxc210
+change: local copy of mlg102
+--- a/extended_range.f90
++++ b/extended_range.f90
+@@ -343,6 +343,7 @@
+     integer, intent(inout) :: j
+     integer, intent(out) :: ierror
+     integer :: m, ka, ka1, ka2, nm1, np1, it, ic, id, i, ii, ja
++    integer :: mlg102
+ 
+     ierror = 0
+     if (k == 0) then

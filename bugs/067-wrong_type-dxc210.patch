@@ -1,0 +1,15 @@
+kind: wrong_type
+routine: dxc210
+change: it: integer -> real
+--- a/extended_range.f90
++++ b/extended_range.f90
+@@ -342,7 +342,8 @@
+     real(dp), intent(inout) :: z
+     integer, intent(inout) :: j
+     integer, intent(out) :: ierror
+-    integer :: m, ka, ka1, ka2, nm1, np1, it, ic, id, i, ii, ja
++    integer :: m, ka, ka1, ka2, nm1, np1, ic, id, i, ii, ja
++    real :: it
+ 
+     ierror = 0
+     if (k == 0) then

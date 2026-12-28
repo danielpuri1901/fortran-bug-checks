@@ -1,0 +1,14 @@
+kind: single_precision
+routine: dbspvn
+change: _dp lost: vmprev = 0.0_dp
+--- a/bsplines.f90
++++ b/bsplines.f90
+@@ -41,7 +41,7 @@
+       work(iwork) = t(ipj) - x
+       imjp1 = ileft - iwork + 1
+       work(k + iwork) = x - t(imjp1)
+-      vmprev = 0.0_dp
++      vmprev = 0.0
+       jp1 = iwork + 1
+       do l = 1, iwork
+         jp1ml = jp1 - l

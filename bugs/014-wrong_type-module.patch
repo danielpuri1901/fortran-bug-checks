@@ -1,0 +1,15 @@
+kind: wrong_type
+routine: module
+change: lg102: integer -> integer(2)
+--- a/extended_range.f90
++++ b/extended_range.f90
+@@ -9,7 +9,8 @@
+   real(dp) :: radix = 0, radixl = 0, rad2l = 0, dlg10r = 0
+   integer :: l = 0, l2 = 0, kmax = 0
+   ! was COMMON /DXBLK3/
+-  integer :: nlg102 = 0, mlg102 = 0, lg102(21) = 0
++  integer :: nlg102 = 0, mlg102 = 0
++  integer(2) :: lg102(21) = 0
+ 
+ contains
+ 

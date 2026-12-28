@@ -1,0 +1,15 @@
+kind: wrong_type
+routine: dxcon
+change: j: integer -> integer(2)
+--- a/extended_range.f90
++++ b/extended_range.f90
+@@ -400,7 +400,8 @@
+     integer, intent(out) :: ierror
+     integer, parameter :: ispace = 1
+     real(dp) :: a, b, z
+-    integer :: itemp, icase, i, i1, j, j1, j2
++    integer :: itemp, icase, i, i1, j1, j2
++    integer(2) :: j
+ 
+     ierror = 0
+     call dxred(x, ix, ierror)

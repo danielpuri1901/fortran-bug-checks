@@ -1,0 +1,14 @@
+kind: limit
+routine: dxset
+change: if (6*l >= kmax) then
+--- a/extended_range.f90
++++ b/extended_range.f90
+@@ -115,7 +115,7 @@
+       ierror = 205
+       return
+     end if
+-    if (6*l > kmax) then
++    if (6*l >= kmax) then
+       call xermsg('SLATEC', 'DXSET', '6*L .GT. KMAX', 206, 1)
+       ierror = 206
+       return

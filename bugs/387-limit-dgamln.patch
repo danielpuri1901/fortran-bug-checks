@@ -1,0 +1,14 @@
+kind: limit
+routine: dgamln
+change: do i = 1, nz - 1
+--- a/log_gamma.f90
++++ b/log_gamma.f90
+@@ -114,7 +114,7 @@
+     end if
+     zp = 1.0_dp
+     nz = zinc
+-    do i = 1, nz
++    do i = 1, nz - 1
+       zp = zp*(z + (i - 1))
+     end do
+     tlg = log(zdmy)

@@ -1,0 +1,14 @@
+kind: limit
+routine: dbspvn
+change: do l = 1, iwork - 1
+--- a/bsplines.f90
++++ b/bsplines.f90
+@@ -43,7 +43,7 @@
+       work(k + iwork) = x - t(imjp1)
+       vmprev = 0.0_dp
+       jp1 = iwork + 1
+-      do l = 1, iwork
++      do l = 1, iwork - 1
+         jp1ml = jp1 - l
+         vm = vnikx(l)/(work(l) + work(k + jp1ml))
+         vnikx(l) = vm*work(l) + vmprev

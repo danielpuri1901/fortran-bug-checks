@@ -1,0 +1,80 @@
+kind: shared_memory
+routine: dxcon
+change: radix and radixl swapped
+--- a/extended_range.f90
++++ b/extended_range.f90
+@@ -414,50 +414,50 @@
+     icase = (3 + sign(itemp, ix))/2
+     if (icase == 1) then
+       if (.not. abs(x) < 1.0_dp) then
+-        x = x/radixl
++        x = x/radix
+         ix = ix + l
+       end if
+     else
+       if (.not. abs(x) >= 1.0_dp) then
+-        x = x*radixl
++        x = x*radix
+         ix = ix - l
+       end if
+     end if
+     i = log10(abs(x))/dlg10r
+-    a = radix**i
++    a = radixl**i
+     if (icase == 1) then
+-      do while (.not. a <= radix*abs(x))
++      do while (.not. a <= radixl*abs(x))
+         i = i - 1
+-        a = a/radix
++        a = a/radixl
+       end do
+       do while (.not. abs(x) < a)
+         i = i + 1
+-        a = a*radix
++        a = a*radixl
+       end do
+     else
+       do while (.not. a <= abs(x))
+         i = i - 1
+-        a = a/radix
+-      end do
+-      do while (.not. abs(x) < radix*a)
++        a = a/radixl
++      end do
++      do while (.not. abs(x) < radixl*a)
+         i = i + 1
+-        a = a*radix
++        a = a*radixl
+       end do
+     end if
+     itemp = ispace/dlg10r
+-    a = radix**itemp
++    a = radixl**itemp
+     b = 10.0_dp**ispace
+     do while (.not. a <= b)
+       itemp = itemp - 1
+-      a = a/radix
++      a = a/radixl
+     end do
+-    do while (.not. b < a*radix)
++    do while (.not. b < a*radixl)
+       itemp = itemp + 1
+-      a = a*radix
++      a = a*radixl
+     end do
+     if (itemp > 0) then
+       i1 = i/itemp
+-      x = x*radix**(-i1*itemp)
++      x = x*radixl**(-i1*itemp)
+       ix = ix + i1*itemp
+       call dxc210(ix, z, j, ierror)
+       if (ierror /= 0) return
+@@ -466,7 +466,7 @@
+       x = x*z*10.0_dp**j2
+       ix = j1*ispace
+     else
+-      x = x*radix**(-i)
++      x = x*radixl**(-i)
+       ix = ix + i
+       call dxc210(ix, z, j, ierror)
+       if (ierror /= 0) return

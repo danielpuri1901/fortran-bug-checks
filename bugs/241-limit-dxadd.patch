@@ -1,0 +1,14 @@
+kind: limit
+routine: dxadd
+change: do while (shift >= 0 .and. i1 - shift < 0)
+--- a/extended_range.f90
++++ b/extended_range.f90
+@@ -194,7 +194,7 @@
+       else
+         shift = -1
+       end if
+-      do while (shift > 0 .and. i1 - shift < 0)
++      do while (shift >= 0 .and. i1 - shift < 0)
+         shift = shift - 1
+       end do
+       j = i1 - shift

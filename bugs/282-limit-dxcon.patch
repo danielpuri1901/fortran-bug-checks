@@ -1,0 +1,14 @@
+kind: limit
+routine: dxcon
+change: do while (.not. a < radix*abs(x))
+--- a/extended_range.f90
++++ b/extended_range.f90
+@@ -426,7 +426,7 @@
+     i = log10(abs(x))/dlg10r
+     a = radix**i
+     if (icase == 1) then
+-      do while (.not. a <= radix*abs(x))
++      do while (.not. a < radix*abs(x))
+         i = i - 1
+         a = a/radix
+       end do

@@ -1,0 +1,23 @@
+kind: save
+routine: dbspvn
+change: vmprev = 0.0_dp becomes an initial value
+--- a/bsplines.f90
++++ b/bsplines.f90
+@@ -10,7 +10,8 @@
+     integer, intent(in) :: jhigh, k, index, ileft
+     real(dp), intent(inout) :: vnikx(*), work(*)
+     integer, intent(inout) :: iwork
+-    real(dp) :: vm, vmprev
++    real(dp) :: vm
++    real(dp) :: vmprev = 0.0_dp
+     integer :: imjp1, ipj, jp1, jp1ml, l
+ 
+     if (k < 1) then
+@@ -41,7 +42,6 @@
+       work(iwork) = t(ipj) - x
+       imjp1 = ileft - iwork + 1
+       work(k + iwork) = x - t(imjp1)
+-      vmprev = 0.0_dp
+       jp1 = iwork + 1
+       do l = 1, iwork
+         jp1ml = jp1 - l

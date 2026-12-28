@@ -1,0 +1,23 @@
+kind: shared_memory
+routine: dxcon
+change: rad2l and dlg10r swapped
+--- a/extended_range.f90
++++ b/extended_range.f90
+@@ -423,7 +423,7 @@
+         ix = ix - l
+       end if
+     end if
+-    i = log10(abs(x))/dlg10r
++    i = log10(abs(x))/rad2l
+     a = radix**i
+     if (icase == 1) then
+       do while (.not. a <= radix*abs(x))
+@@ -444,7 +444,7 @@
+         a = a*radix
+       end do
+     end if
+-    itemp = ispace/dlg10r
++    itemp = ispace/rad2l
+     a = radix**itemp
+     b = 10.0_dp**ispace
+     do while (.not. a <= b)

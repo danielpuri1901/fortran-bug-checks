@@ -1,0 +1,14 @@
+kind: limit
+routine: dxset
+change: do i = 2, np1 - 1
+--- a/extended_range.f90
++++ b/extended_range.f90
+@@ -95,7 +95,7 @@
+ 
+     ! lg102 gets log10(iradx) in radix mlg102
+     lg102(1) = ic
+-    do i = 2, np1
++    do i = 2, np1 - 1
+       lg102x = 0
+       do j = 1, nb
+         ic = 0

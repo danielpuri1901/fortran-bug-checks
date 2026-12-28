@@ -1,0 +1,28 @@
+kind: shared_memory
+routine: dxset
+change: rad2l and dlg10r swapped
+--- a/extended_range.f90
++++ b/extended_range.f90
+@@ -51,11 +51,11 @@
+     if (iradx == 16) log2r = 4
+     nbitsf = log2r*nrdplc
+     radix = iradx
+-    dlg10r = log10(radix)
++    rad2l = log10(radix)
+     if (dzerox == 0.0_dp) then
+       lx = min((1 - iminex)/2, (imaxex - 1)/2)
+     else
+-      lx = 0.5_dp*log10(dzerox)/dlg10r
++      lx = 0.5_dp*log10(dzerox)/rad2l
+       ! radix**(2*l) must not overflow; reduce l by 1 for further protection
+       lx = lx - 1
+     end if
+@@ -67,7 +67,7 @@
+     end if
+     l = lx
+     radixl = radix**l
+-    rad2l = radixl**2
++    dlg10r = radixl**2
+     if (.not. (15 <= nbitsx .and. nbitsx <= 63)) then
+       call xermsg('SLATEC', 'DXSET', 'IMPROPER VALUE OF NBITS', 203, 1)
+       ierror = 203

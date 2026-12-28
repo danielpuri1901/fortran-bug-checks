@@ -1,0 +1,14 @@
+kind: single_precision
+routine: dxcon
+change: _dp lost: do while (.not. b*abs(x) >= 1.0_dp)
+--- a/extended_range.f90
++++ b/extended_range.f90
+@@ -474,7 +474,7 @@
+       ix = j
+     end if
+     if (icase == 1) then
+-      do while (.not. b*abs(x) >= 1.0_dp)
++      do while (.not. b*abs(x) >= 1.0)
+         x = x*b
+         ix = ix - ispace
+       end do

@@ -1,0 +1,14 @@
+kind: limit
+routine: dxadd
+change: if (abs(s) > radixl .or. j > nmax) then
+--- a/extended_range.f90
++++ b/extended_range.f90
+@@ -217,7 +217,7 @@
+         else
+           nmax = 3
+         end if
+-        if (abs(s) >= radixl .or. j > nmax) then
++        if (abs(s) > radixl .or. j > nmax) then
+           z = s
+           iz = is
+           exit sum

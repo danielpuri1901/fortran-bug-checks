@@ -1,0 +1,14 @@
+kind: limit
+routine: dintrv
+change: if (x > xt(ihi)) then
+--- a/bsplines.f90
++++ b/bsplines.f90
+@@ -80,7 +80,7 @@
+ 
+     ! find a bracket xt(ilo) <= x < xt(ihi)
+     bracket: block
+-      if (x >= xt(ihi)) then
++      if (x > xt(ihi)) then
+         istep = 1
+         do
+           ilo = ihi

@@ -1,0 +1,14 @@
+kind: wrong_type
+routine: dxset
+change: lgtemp: integer -> integer(2)
+--- a/extended_range.f90
++++ b/extended_range.f90
+@@ -22,7 +22,7 @@
+     integer, parameter :: log102(20) = [301, 29, 995, 663, 981, 195, 213, 738, 894, 724, &
+                                         493, 26, 768, 189, 881, 462, 108, 541, 310, 428]
+     integer, save :: iflag = 0
+-    integer :: lgtemp(20)
++    integer(2) :: lgtemp(20)
+     integer :: iradx, nrdplc, iminex, imaxex, nbitsx, log2r, lx, nb, np1, ic, it, i, ii, j, k, kk, lg102x
+     real(dp) :: dzerox
+ 

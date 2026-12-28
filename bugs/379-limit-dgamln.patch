@@ -1,0 +1,14 @@
+kind: limit
+routine: dgamln
+change: if (.not. z >= 101.0_dp) then
+--- a/log_gamma.f90
++++ b/log_gamma.f90
+@@ -68,7 +68,7 @@
+       ierr = 1
+       return
+     end if
+-    if (.not. z > 101.0_dp) then
++    if (.not. z >= 101.0_dp) then
+       nz = z
+       fz = z - nz
+       if (.not. fz > 0.0_dp) then

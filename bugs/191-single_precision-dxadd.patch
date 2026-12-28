@@ -1,0 +1,14 @@
+kind: single_precision
+routine: dxadd
+change: _dp lost: else if (radixl*abs(s) >= 1.0_dp) then
+--- a/extended_range.f90
++++ b/extended_range.f90
+@@ -212,7 +212,7 @@
+       if (j /= 0) then
+         if (abs(s) >= 1.0_dp) then
+           nmax = 1
+-        else if (radixl*abs(s) >= 1.0_dp) then
++        else if (radixl*abs(s) >= 1.0) then
+           nmax = 2
+         else
+           nmax = 3

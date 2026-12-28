@@ -1,0 +1,23 @@
+kind: save
+routine: dgamln
+change: zinc = 0.0_dp becomes an initial value
+--- a/log_gamma.f90
++++ b/log_gamma.f90
+@@ -59,7 +59,8 @@
+       -2.13203339609193739e+16_dp]
+     ! log(2*pi)
+     real(dp), parameter :: con = 1.83787706640934548e+00_dp
+-    real(dp) :: fln, fz, rln, s, tlg, trm, tst, t1, wdtol, zdmy, zinc, zm, zmin, zp, zsq
++    real(dp) :: fln, fz, rln, s, tlg, trm, tst, t1, wdtol, zdmy, zm, zmin, zp, zsq
++    real(dp) :: zinc = 0.0_dp
+     integer :: i, i1m, k, mz, nz
+ 
+     ierr = 0
+@@ -89,7 +90,6 @@
+     mz = zm + 1
+     zmin = mz
+     zdmy = z
+-    zinc = 0.0_dp
+     if (.not. z >= zmin) then
+       zinc = zmin - nz
+       zdmy = z + zinc

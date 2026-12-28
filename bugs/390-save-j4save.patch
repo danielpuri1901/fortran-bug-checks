@@ -1,0 +1,15 @@
+kind: save
+routine: j4save
+change: iparam: SAVE lost
+--- a/error_state.f90
++++ b/error_state.f90
+@@ -7,7 +7,8 @@
+   integer function j4save(iwhich, ivalue, iset)
+     integer, intent(in) :: iwhich, ivalue
+     logical, intent(in) :: iset
+-    integer, save :: iparam(9) = [0, 2, 0, 10, 1, 0, 0, 0, 0]
++    integer :: iparam(9)
++    iparam = [0, 2, 0, 10, 1, 0, 0, 0, 0]
+ 
+     j4save = iparam(iwhich)
+     if (iset) iparam(iwhich) = ivalue

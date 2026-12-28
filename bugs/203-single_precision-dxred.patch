@@ -1,0 +1,14 @@
+kind: single_precision
+routine: dxred
+change: _dp lost: if (rad2l*xa < 1.0_dp) return
+--- a/extended_range.f90
++++ b/extended_range.f90
+@@ -331,7 +331,7 @@
+     end if
+     if (xa > rad2l) return
+     if (.not. xa > 1.0_dp) then
+-      if (rad2l*xa < 1.0_dp) return
++      if (rad2l*xa < 1.0) return
+     end if
+     x = sign(xa, x)
+     ix = 0

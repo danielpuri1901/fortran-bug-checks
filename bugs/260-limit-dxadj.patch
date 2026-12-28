@@ -1,0 +1,14 @@
+kind: limit
+routine: dxadj
+change: if (abs(ix) >= kmax) call overflow(ierror)
+--- a/extended_range.f90
++++ b/extended_range.f90
+@@ -277,7 +277,7 @@
+         return
+       end if
+     end if
+-    if (abs(ix) > kmax) call overflow(ierror)
++    if (abs(ix) >= kmax) call overflow(ierror)
+   end subroutine
+ 
+   subroutine overflow(ierror)

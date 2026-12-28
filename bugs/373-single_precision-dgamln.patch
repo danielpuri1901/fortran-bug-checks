@@ -1,0 +1,14 @@
+kind: single_precision
+routine: dgamln
+change: _dp lost: zp = 1.0_dp/zdmy
+--- a/log_gamma.f90
++++ b/log_gamma.f90
+@@ -94,7 +94,7 @@
+       zinc = zmin - nz
+       zdmy = z + zinc
+     end if
+-    zp = 1.0_dp/zdmy
++    zp = 1.0/zdmy
+     t1 = cf(1)*zp
+     s = t1
+     if (.not. zp < wdtol) then

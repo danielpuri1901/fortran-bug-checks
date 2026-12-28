@@ -1,0 +1,14 @@
+kind: single_precision
+routine: dxadd
+change: _dp lost: if (x == 0.0_dp) then
+--- a/extended_range.f90
++++ b/extended_range.f90
+@@ -134,7 +134,7 @@
+ 
+     ierror = 0
+     sum: block
+-      if (x == 0.0_dp) then
++      if (x == 0.0) then
+         z = y
+         iz = iy
+         exit sum

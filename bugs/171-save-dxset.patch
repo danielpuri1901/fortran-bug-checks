@@ -1,0 +1,23 @@
+kind: save
+routine: dxset
+change: ic = 0 becomes an initial value
+--- a/extended_range.f90
++++ b/extended_range.f90
+@@ -23,7 +23,8 @@
+                                         493, 26, 768, 189, 881, 462, 108, 541, 310, 428]
+     integer, save :: iflag = 0
+     integer :: lgtemp(20)
+-    integer :: iradx, nrdplc, iminex, imaxex, nbitsx, log2r, lx, nb, np1, ic, it, i, ii, j, k, kk, lg102x
++    integer :: iradx, nrdplc, iminex, imaxex, nbitsx, log2r, lx, nb, np1, it, i, ii, j, k, kk, lg102x
++    integer :: ic = 0
+     real(dp) :: dzerox
+ 
+     ierror = 0
+@@ -98,7 +99,6 @@
+     do i = 2, np1
+       lg102x = 0
+       do j = 1, nb
+-        ic = 0
+         do kk = 1, 20
+           k = 21 - kk
+           it = 2*lgtemp(k) + ic

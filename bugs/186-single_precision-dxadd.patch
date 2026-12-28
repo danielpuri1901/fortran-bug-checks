@@ -1,0 +1,14 @@
+kind: single_precision
+routine: dxadd
+change: _dp lost: if (abs(x) > 1.0_dp .and. abs(y) > 1.0_dp) then
+--- a/extended_range.f90
++++ b/extended_range.f90
+@@ -157,7 +157,7 @@
+       end if
+       i = ix - iy
+       if (i == 0) then
+-        if (abs(x) > 1.0_dp .and. abs(y) > 1.0_dp) then
++        if (abs(x) > 1.0 .and. abs(y) > 1.0) then
+           s = x/radixl
+           t = y/radixl
+           z = s + t

@@ -1,0 +1,14 @@
+kind: limit
+routine: dintrv
+change: if (ilo < 1) exit
+--- a/bsplines.f90
++++ b/bsplines.f90
+@@ -105,7 +105,7 @@
+         do
+           ihi = ilo
+           ilo = ihi - istep
+-          if (ilo <= 1) exit
++          if (ilo < 1) exit
+           if (x >= xt(ilo)) exit bracket
+           istep = istep*2
+         end do

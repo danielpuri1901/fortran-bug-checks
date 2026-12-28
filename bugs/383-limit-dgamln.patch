@@ -1,0 +1,14 @@
+kind: limit
+routine: dgamln
+change: if (.not. zp <= wdtol) then
+--- a/log_gamma.f90
++++ b/log_gamma.f90
+@@ -97,7 +97,7 @@
+     zp = 1.0_dp/zdmy
+     t1 = cf(1)*zp
+     s = t1
+-    if (.not. zp < wdtol) then
++    if (.not. zp <= wdtol) then
+       zsq = zp*zp
+       tst = t1*wdtol
+       do k = 2, 22

@@ -1,0 +1,21 @@
+kind: implicit_typing
+routine: dbspvn
+change: vnikx: declaration and implicit none removed
+--- a/bsplines.f90
++++ b/bsplines.f90
+@@ -1,14 +1,13 @@
+ ! Modernized SLATEC DBSPVN and DINTRV. Same arithmetic order as original/.
+ module bsplines
+   use, intrinsic :: iso_fortran_env, only: dp => real64
+-  implicit none
+ 
+ contains
+ 
+   subroutine dbspvn(t, jhigh, k, index, x, ileft, vnikx, work, iwork)
+     real(dp), intent(in) :: t(*), x
+     integer, intent(in) :: jhigh, k, index, ileft
+-    real(dp), intent(inout) :: vnikx(*), work(*)
++    real(dp), intent(inout) :: work(*)
+     integer, intent(inout) :: iwork
+     real(dp) :: vm, vmprev
+     integer :: imjp1, ipj, jp1, jp1ml, l

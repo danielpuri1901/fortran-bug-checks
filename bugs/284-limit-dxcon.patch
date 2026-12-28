@@ -1,0 +1,14 @@
+kind: limit
+routine: dxcon
+change: do while (.not. a < abs(x))
+--- a/extended_range.f90
++++ b/extended_range.f90
+@@ -435,7 +435,7 @@
+         a = a*radix
+       end do
+     else
+-      do while (.not. a <= abs(x))
++      do while (.not. a < abs(x))
+         i = i - 1
+         a = a/radix
+       end do

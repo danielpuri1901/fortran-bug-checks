@@ -1,0 +1,13 @@
+kind: shared_memory
+routine: dxcon
+change: local copy of dlg10r
+--- a/extended_range.f90
++++ b/extended_range.f90
+@@ -401,6 +401,7 @@
+     integer, parameter :: ispace = 1
+     real(dp) :: a, b, z
+     integer :: itemp, icase, i, i1, j, j1, j2
++    real(dp) :: dlg10r
+ 
+     ierror = 0
+     call dxred(x, ix, ierror)

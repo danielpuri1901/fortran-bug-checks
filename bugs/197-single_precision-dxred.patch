@@ -1,0 +1,14 @@
+kind: single_precision
+routine: dxred
+change: _dp lost: if (x == 0.0_dp) then
+--- a/extended_range.f90
++++ b/extended_range.f90
+@@ -294,7 +294,7 @@
+     integer :: ixa, ixa1, ixa2, i
+ 
+     ierror = 0
+-    if (x == 0.0_dp) then
++    if (x == 0.0) then
+       ix = 0
+       return
+     end if

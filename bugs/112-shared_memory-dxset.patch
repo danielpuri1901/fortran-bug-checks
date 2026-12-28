@@ -1,0 +1,16 @@
+kind: shared_memory
+routine: dxset
+change: radixl and rad2l swapped
+--- a/extended_range.f90
++++ b/extended_range.f90
+@@ -66,8 +66,8 @@
+       return
+     end if
+     l = lx
+-    radixl = radix**l
+-    rad2l = radixl**2
++    rad2l = radix**l
++    radixl = rad2l**2
+     if (.not. (15 <= nbitsx .and. nbitsx <= 63)) then
+       call xermsg('SLATEC', 'DXSET', 'IMPROPER VALUE OF NBITS', 203, 1)
+       ierror = 203

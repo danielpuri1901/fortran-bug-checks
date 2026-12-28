@@ -1,0 +1,18 @@
+kind: implicit_typing
+routine: j4save
+change: iset: declaration and implicit none removed
+--- a/error_state.f90
++++ b/error_state.f90
+@@ -1,12 +1,10 @@
+ ! Modernized SLATEC J4SAVE: the saved state of the XERROR package.
+ module error_state
+-  implicit none
+ 
+ contains
+ 
+   integer function j4save(iwhich, ivalue, iset)
+     integer, intent(in) :: iwhich, ivalue
+-    logical, intent(in) :: iset
+     integer, save :: iparam(9) = [0, 2, 0, 10, 1, 0, 0, 0, 0]
+ 
+     j4save = iparam(iwhich)

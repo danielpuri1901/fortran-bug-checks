@@ -1,0 +1,23 @@
+kind: shared_memory
+routine: dxadj
+change: rad2l and dlg10r swapped
+--- a/extended_range.f90
++++ b/extended_range.f90
+@@ -254,7 +254,7 @@
+       ix = 0
+     else if (abs(x) >= 1.0_dp) then
+       if (abs(x) >= radixl) then
+-        x = x/rad2l
++        x = x/dlg10r
+         if (ix > 0) then
+           if (ix > kmax - l2) then
+             call overflow(ierror)
+@@ -266,7 +266,7 @@
+       end if
+     else
+       if (radixl*abs(x) < 1.0_dp) then
+-        x = x*rad2l
++        x = x*dlg10r
+         if (ix < 0) then
+           if (ix < -kmax + l2) then
+             call overflow(ierror)

@@ -1,0 +1,14 @@
+kind: limit
+routine: dxc210
+change: if (ka1 >= 0) then
+--- a/extended_range.f90
++++ b/extended_range.f90
+@@ -365,7 +365,7 @@
+     ic = it/m
+     id = mod(it, m)
+     z = id
+-    if (ka1 > 0) then
++    if (ka1 >= 0) then
+       do ii = 1, nm1
+         i = np1 - ii
+         it = ka2*lg102(i) + ka1*lg102(i + 1) + ic

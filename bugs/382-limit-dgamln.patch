@@ -1,0 +1,14 @@
+kind: limit
+routine: dgamln
+change: if (.not. z > zmin) then
+--- a/log_gamma.f90
++++ b/log_gamma.f90
+@@ -90,7 +90,7 @@
+     zmin = mz
+     zdmy = z
+     zinc = 0.0_dp
+-    if (.not. z >= zmin) then
++    if (.not. z > zmin) then
+       zinc = zmin - nz
+       zdmy = z + zinc
+     end if

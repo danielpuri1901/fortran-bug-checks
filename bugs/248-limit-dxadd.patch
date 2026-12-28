@@ -1,0 +1,14 @@
+kind: limit
+routine: dxadd
+change: do k = 1, j + 1
+--- a/extended_range.f90
++++ b/extended_range.f90
+@@ -222,7 +222,7 @@
+           iz = is
+           exit sum
+         end if
+-        do k = 1, j
++        do k = 1, j + 1
+           s = s*radixl
+         end do
+       end if

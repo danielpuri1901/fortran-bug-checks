@@ -1,0 +1,14 @@
+kind: limit
+routine: dbspvn
+change: if (jhigh > k .or. jhigh <= 1) then
+--- a/bsplines.f90
++++ b/bsplines.f90
+@@ -17,7 +17,7 @@
+       call xermsg('SLATEC', 'DBSPVN', 'K DOES NOT SATISFY K.GE.1', 2, 1)
+       return
+     end if
+-    if (jhigh > k .or. jhigh < 1) then
++    if (jhigh > k .or. jhigh <= 1) then
+       call xermsg('SLATEC', 'DBSPVN', 'JHIGH DOES NOT SATISFY 1.LE.JHIGH.LE.K', 2, 1)
+       return
+     end if

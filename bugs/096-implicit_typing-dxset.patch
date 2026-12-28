@@ -1,0 +1,21 @@
+kind: implicit_typing
+routine: dxset
+change: dzerox: declaration and implicit none removed
+--- a/extended_range.f90
++++ b/extended_range.f90
+@@ -2,7 +2,6 @@
+ ! DXC210, DXCON. Same arithmetic order as original/. COMMON is now module state.
+ module extended_range
+   use, intrinsic :: iso_fortran_env, only: dp => real64
+-  implicit none
+   ! was COMMON /DXBLK1/
+   integer :: nbitsf = 0
+   ! was COMMON /DXBLK2/
+@@ -24,7 +23,6 @@
+     integer, save :: iflag = 0
+     integer :: lgtemp(20)
+     integer :: iradx, nrdplc, iminex, imaxex, nbitsx, log2r, lx, nb, np1, ic, it, i, ii, j, k, kk, lg102x
+-    real(dp) :: dzerox
+ 
+     ierror = 0
+     if (iflag /= 0) return

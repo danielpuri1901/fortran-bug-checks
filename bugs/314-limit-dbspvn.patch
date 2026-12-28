@@ -1,0 +1,14 @@
+kind: limit
+routine: dbspvn
+change: if (k <= 1) then
+--- a/bsplines.f90
++++ b/bsplines.f90
+@@ -13,7 +13,7 @@
+     real(dp) :: vm, vmprev
+     integer :: imjp1, ipj, jp1, jp1ml, l
+ 
+-    if (k < 1) then
++    if (k <= 1) then
+       call xermsg('SLATEC', 'DBSPVN', 'K DOES NOT SATISFY K.GE.1', 2, 1)
+       return
+     end if

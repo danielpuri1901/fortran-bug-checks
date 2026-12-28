@@ -1,0 +1,13 @@
+kind: shared_memory
+routine: dxred
+change: local copy of radix
+--- a/extended_range.f90
++++ b/extended_range.f90
+@@ -292,6 +292,7 @@
+     integer, intent(out) :: ierror
+     real(dp) :: xa
+     integer :: ixa, ixa1, ixa2, i
++    real(dp) :: radix
+ 
+     ierror = 0
+     if (x == 0.0_dp) then

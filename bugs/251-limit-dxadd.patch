@@ -1,0 +1,14 @@
+kind: limit
+routine: dxadd
+change: else if (abs(s) <= 1.0_dp .and. abs(t) < 1.0_dp) then
+--- a/extended_range.f90
++++ b/extended_range.f90
+@@ -231,7 +231,7 @@
+         t = t/radixl
+         z = s + t
+         iz = is - j*l + l
+-      else if (abs(s) < 1.0_dp .and. abs(t) < 1.0_dp) then
++      else if (abs(s) <= 1.0_dp .and. abs(t) < 1.0_dp) then
+         s = s*radixl
+         t = t*radixl
+         z = s + t

@@ -1,0 +1,14 @@
+kind: limit
+routine: dxadd
+change: if (abs(t) > radixl) then
+--- a/extended_range.f90
++++ b/extended_range.f90
+@@ -185,7 +185,7 @@
+       end if
+       i1 = abs(i)/l
+       i2 = mod(abs(i), l)
+-      if (abs(t) >= radixl) then
++      if (abs(t) > radixl) then
+         shift = 2
+       else if (abs(t) >= 1.0_dp) then
+         shift = 1

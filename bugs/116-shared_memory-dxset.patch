@@ -1,0 +1,23 @@
+kind: shared_memory
+routine: dxset
+change: nlg102 and mlg102 swapped
+--- a/extended_range.f90
++++ b/extended_range.f90
+@@ -75,14 +75,14 @@
+     end if
+     kmax = 2**(nbitsx - 1) - l2
+     nb = (nbitsx - 1)/2
+-    mlg102 = 2**nb
++    nlg102 = 2**nb
+     if (.not. (1 <= nrdplc*log2r .and. nrdplc*log2r <= 120)) then
+       call xermsg('SLATEC', 'DXSET', 'IMPROPER VALUE OF NRADPL', 204, 1)
+       ierror = 204
+       return
+     end if
+-    nlg102 = nrdplc*log2r/nb + 3
+-    np1 = nlg102 + 1
++    mlg102 = nrdplc*log2r/nb + 3
++    np1 = mlg102 + 1
+ 
+     ! ic gets the integer part, lgtemp the fraction of log10(iradx), radix 1000
+     ic = 0

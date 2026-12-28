@@ -1,0 +1,14 @@
+kind: shared_memory
+routine: dxadd
+change: rad2l and dlg10r swapped
+--- a/extended_range.f90
++++ b/extended_range.f90
+@@ -200,7 +200,7 @@
+       j = i1 - shift
+       select case (shift)
+       case (2)
+-        t = t*radix**(-i2)/rad2l
++        t = t*radix**(-i2)/dlg10r
+       case (1)
+         t = t*radix**(-i2)/radixl
+       case (0)

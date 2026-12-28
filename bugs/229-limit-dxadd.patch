@@ -1,0 +1,14 @@
+kind: limit
+routine: dxadd
+change: if (.not. (ix >= 0 .and. iy > 0) .and. .not. (ix < 0 .and. iy < 0) &
+--- a/extended_range.f90
++++ b/extended_range.f90
+@@ -144,7 +144,7 @@
+         iz = ix
+         exit sum
+       end if
+-      if (.not. (ix >= 0 .and. iy >= 0) .and. .not. (ix < 0 .and. iy < 0) &
++      if (.not. (ix >= 0 .and. iy > 0) .and. .not. (ix < 0 .and. iy < 0) &
+           .and. .not. (abs(ix) <= 6*l .and. abs(iy) <= 6*l)) then
+         if (ix >= 0) then
+           z = x

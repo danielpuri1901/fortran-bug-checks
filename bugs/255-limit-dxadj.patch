@@ -1,0 +1,14 @@
+kind: limit
+routine: dxadj
+change: if (ix >= 0) then
+--- a/extended_range.f90
++++ b/extended_range.f90
+@@ -255,7 +255,7 @@
+     else if (abs(x) >= 1.0_dp) then
+       if (abs(x) >= radixl) then
+         x = x/rad2l
+-        if (ix > 0) then
++        if (ix >= 0) then
+           if (ix > kmax - l2) then
+             call overflow(ierror)
+             return

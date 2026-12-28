@@ -1,0 +1,14 @@
+kind: limit
+routine: dintrv
+change: if (x <= xt(middle)) then
+--- a/bsplines.f90
++++ b/bsplines.f90
+@@ -122,7 +122,7 @@
+     do
+       middle = (ilo + ihi)/2
+       if (middle == ilo) exit
+-      if (x < xt(middle)) then
++      if (x <= xt(middle)) then
+         ihi = middle
+       else
+         ilo = middle

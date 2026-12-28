@@ -1,0 +1,23 @@
+kind: save
+routine: dxcon
+change: itemp = 1 becomes an initial value
+--- a/extended_range.f90
++++ b/extended_range.f90
+@@ -400,7 +400,8 @@
+     integer, intent(out) :: ierror
+     integer, parameter :: ispace = 1
+     real(dp) :: a, b, z
+-    integer :: itemp, icase, i, i1, j, j1, j2
++    integer :: icase, i, i1, j, j1, j2
++    integer :: itemp = 1
+ 
+     ierror = 0
+     call dxred(x, ix, ierror)
+@@ -410,7 +411,6 @@
+     if (ierror /= 0) return
+ 
+     ! case 1: (x,ix) below radix**(-2l); case 2: above radix**(2l)
+-    itemp = 1
+     icase = (3 + sign(itemp, ix))/2
+     if (icase == 1) then
+       if (.not. abs(x) < 1.0_dp) then

@@ -1,0 +1,14 @@
+kind: limit
+routine: dgamln
+change: if (nz < 100) then
+--- a/log_gamma.f90
++++ b/log_gamma.f90
+@@ -72,7 +72,7 @@
+       nz = z
+       fz = z - nz
+       if (.not. fz > 0.0_dp) then
+-        if (nz <= 100) then
++        if (nz < 100) then
+           dgamln = gln(nz)
+           return
+         end if

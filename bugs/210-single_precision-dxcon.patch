@@ -1,0 +1,14 @@
+kind: single_precision
+routine: dxcon
+change: _dp lost: x = x*z*10.0_dp**j2
+--- a/extended_range.f90
++++ b/extended_range.f90
+@@ -463,7 +463,7 @@
+       if (ierror /= 0) return
+       j1 = j/ispace
+       j2 = j - j1*ispace
+-      x = x*z*10.0_dp**j2
++      x = x*z*10.0**j2
+       ix = j1*ispace
+     else
+       x = x*radix**(-i)

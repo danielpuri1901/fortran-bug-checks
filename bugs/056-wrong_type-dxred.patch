@@ -1,0 +1,15 @@
+kind: wrong_type
+routine: dxred
+change: ixa2: integer -> integer(2)
+--- a/extended_range.f90
++++ b/extended_range.f90
+@@ -291,7 +291,8 @@
+     integer, intent(inout) :: ix
+     integer, intent(out) :: ierror
+     real(dp) :: xa
+-    integer :: ixa, ixa1, ixa2, i
++    integer :: ixa, ixa1, i
++    integer(2) :: ixa2
+ 
+     ierror = 0
+     if (x == 0.0_dp) then

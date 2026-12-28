@@ -1,0 +1,20 @@
+kind: shared_memory
+routine: dxcon
+change: radixl and rad2l swapped
+--- a/extended_range.f90
++++ b/extended_range.f90
+@@ -414,12 +414,12 @@
+     icase = (3 + sign(itemp, ix))/2
+     if (icase == 1) then
+       if (.not. abs(x) < 1.0_dp) then
+-        x = x/radixl
++        x = x/rad2l
+         ix = ix + l
+       end if
+     else
+       if (.not. abs(x) >= 1.0_dp) then
+-        x = x*radixl
++        x = x*rad2l
+         ix = ix - l
+       end if
+     end if

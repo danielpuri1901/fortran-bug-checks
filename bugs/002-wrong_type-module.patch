@@ -1,0 +1,14 @@
+kind: wrong_type
+routine: module
+change: nbitsf: integer -> integer(2)
+--- a/extended_range.f90
++++ b/extended_range.f90
+@@ -4,7 +4,7 @@
+   use, intrinsic :: iso_fortran_env, only: dp => real64
+   implicit none
+   ! was COMMON /DXBLK1/
+-  integer :: nbitsf = 0
++  integer(2) :: nbitsf = 0
+   ! was COMMON /DXBLK2/
+   real(dp) :: radix = 0, radixl = 0, rad2l = 0, dlg10r = 0
+   integer :: l = 0, l2 = 0, kmax = 0

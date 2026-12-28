@@ -1,0 +1,18 @@
+kind: implicit_typing
+routine: dgamln
+change: z: declaration and implicit none removed
+--- a/log_gamma.f90
++++ b/log_gamma.f90
+@@ -2,12 +2,10 @@
+ ! original/dgamln.f. The DATA values were converted by script, digit for digit.
+ module log_gamma_function
+   use, intrinsic :: iso_fortran_env, only: dp => real64
+-  implicit none
+ 
+ contains
+ 
+   real(dp) function dgamln(z, ierr)
+-    real(dp), intent(in) :: z
+     integer, intent(out) :: ierr
+     integer, external :: i1mach
+     real(dp), external :: d1mach

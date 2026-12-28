@@ -1,0 +1,23 @@
+kind: save
+routine: dintrv
+change: istep = 1 becomes an initial value
+--- a/bsplines.f90
++++ b/bsplines.f90
+@@ -60,7 +60,8 @@
+     integer, intent(in) :: lxt
+     integer, intent(inout) :: ilo
+     integer, intent(out) :: ileft, mflag
+-    integer :: ihi, istep, middle
++    integer :: ihi, middle
++    integer :: istep = 1
+ 
+     ihi = ilo + 1
+     if (ihi >= lxt) then
+@@ -81,7 +82,6 @@
+     ! find a bracket xt(ilo) <= x < xt(ihi)
+     bracket: block
+       if (x >= xt(ihi)) then
+-        istep = 1
+         do
+           ilo = ihi
+           ihi = ilo + istep

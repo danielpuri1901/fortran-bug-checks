@@ -1,0 +1,15 @@
+kind: wrong_type
+routine: dxadd
+change: i: integer -> integer(2)
+--- a/extended_range.f90
++++ b/extended_range.f90
+@@ -130,7 +130,8 @@
+     integer, intent(inout) :: iz
+     integer, intent(out) :: ierror
+     real(dp) :: s, t
+-    integer :: i, i1, i2, is, j, shift, nmax, k
++    integer :: i1, i2, is, j, shift, nmax, k
++    integer(2) :: i
+ 
+     ierror = 0
+     sum: block

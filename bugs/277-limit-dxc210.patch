@@ -1,0 +1,14 @@
+kind: limit
+routine: dxc210
+change: do ii = 1, nm1 - 1
+--- a/extended_range.f90
++++ b/extended_range.f90
+@@ -375,7 +375,7 @@
+       end do
+       ja = ka*lg102(1) + ka1*lg102(2) + ic
+     else
+-      do ii = 1, nm1
++      do ii = 1, nm1 - 1
+         i = np1 - ii
+         it = ka2*lg102(i) + ic
+         ic = it/m

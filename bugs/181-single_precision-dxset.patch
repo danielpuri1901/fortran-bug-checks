@@ -1,0 +1,14 @@
+kind: single_precision
+routine: dxset
+change: _dp lost: if (dzerox == 0.0_dp) imaxex = i1mach(16)
+--- a/extended_range.f90
++++ b/extended_range.f90
+@@ -37,7 +37,7 @@
+     if (iradx == 0) iradx = i1mach(10)
+     if (nrdplc == 0) nrdplc = i1mach(14)
+     if (dzerox == 0.0_dp) iminex = i1mach(15)
+-    if (dzerox == 0.0_dp) imaxex = i1mach(16)
++    if (dzerox == 0.0) imaxex = i1mach(16)
+     if (nbitsx == 0) nbitsx = i1mach(8)
+     if (iradx /= 2 .and. iradx /= 4 .and. iradx /= 8 .and. iradx /= 16) then
+       call xermsg('SLATEC', 'DXSET', 'IMPROPER VALUE OF IRAD', 201, 1)

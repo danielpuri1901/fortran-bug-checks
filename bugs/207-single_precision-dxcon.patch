@@ -1,0 +1,14 @@
+kind: single_precision
+routine: dxcon
+change: _dp lost: if (.not. abs(x) < 1.0_dp) then
+--- a/extended_range.f90
++++ b/extended_range.f90
+@@ -413,7 +413,7 @@
+     itemp = 1
+     icase = (3 + sign(itemp, ix))/2
+     if (icase == 1) then
+-      if (.not. abs(x) < 1.0_dp) then
++      if (.not. abs(x) < 1.0) then
+         x = x/radixl
+         ix = ix + l
+       end if

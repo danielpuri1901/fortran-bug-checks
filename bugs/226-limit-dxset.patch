@@ -1,0 +1,14 @@
+kind: limit
+routine: dxset
+change: if (nrdplc > l) then
+--- a/extended_range.f90
++++ b/extended_range.f90
+@@ -110,7 +110,7 @@
+       lg102(i) = lg102x
+     end do
+ 
+-    if (nrdplc >= l) then
++    if (nrdplc > l) then
+       call xermsg('SLATEC', 'DXSET', 'NRADPL .GE. L', 205, 1)
+       ierror = 205
+       return

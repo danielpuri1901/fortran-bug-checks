@@ -1,0 +1,14 @@
+kind: limit
+routine: dintrv
+change: if (x > xt(lxt)) then
+--- a/bsplines.f90
++++ b/bsplines.f90
+@@ -89,7 +89,7 @@
+           if (x < xt(ihi)) exit bracket
+           istep = istep*2
+         end do
+-        if (x >= xt(lxt)) then
++        if (x > xt(lxt)) then
+           mflag = 1
+           ileft = lxt
+           return

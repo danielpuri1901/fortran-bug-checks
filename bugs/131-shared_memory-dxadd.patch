@@ -1,0 +1,68 @@
+kind: shared_memory
+routine: dxadd
+change: l and l2 swapped
+--- a/extended_range.f90
++++ b/extended_range.f90
+@@ -145,7 +145,7 @@
+         exit sum
+       end if
+       if (.not. (ix >= 0 .and. iy >= 0) .and. .not. (ix < 0 .and. iy < 0) &
+-          .and. .not. (abs(ix) <= 6*l .and. abs(iy) <= 6*l)) then
++          .and. .not. (abs(ix) <= 6*l2 .and. abs(iy) <= 6*l2)) then
+         if (ix >= 0) then
+           z = x
+           iz = ix
+@@ -161,12 +161,12 @@
+           s = x/radixl
+           t = y/radixl
+           z = s + t
+-          iz = ix + l
++          iz = ix + l2
+         else if (abs(x) < 1.0_dp .and. abs(y) < 1.0_dp) then
+           s = x*radixl
+           t = y*radixl
+           z = s + t
+-          iz = ix - l
++          iz = ix - l2
+         else
+           z = x + y
+           iz = ix
+@@ -183,8 +183,8 @@
+         is = ix
+         t = y
+       end if
+-      i1 = abs(i)/l
+-      i2 = mod(abs(i), l)
++      i1 = abs(i)/l2
++      i2 = mod(abs(i), l2)
+       if (abs(t) >= radixl) then
+         shift = 2
+       else if (abs(t) >= 1.0_dp) then
+@@ -206,7 +206,7 @@
+       case (0)
+         t = t*radix**(-i2)
+       case default
+-        t = t*radix**(l - i2)
++        t = t*radix**(l2 - i2)
+       end select
+       ! t is shifted; now shift s left by the remaining j
+       if (j /= 0) then
+@@ -230,15 +230,15 @@
+         s = s/radixl
+         t = t/radixl
+         z = s + t
+-        iz = is - j*l + l
++        iz = is - j*l2 + l2
+       else if (abs(s) < 1.0_dp .and. abs(t) < 1.0_dp) then
+         s = s*radixl
+         t = t*radixl
+         z = s + t
+-        iz = is - j*l - l
++        iz = is - j*l2 - l2
+       else
+         z = s + t
+-        iz = is - j*l
++        iz = is - j*l2
+       end if
+     end block sum
+     call dxadj(z, iz, ierror)

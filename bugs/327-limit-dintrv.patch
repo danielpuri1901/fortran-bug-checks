@@ -1,0 +1,14 @@
+kind: limit
+routine: dintrv
+change: if (lxt < 1) then
+--- a/bsplines.f90
++++ b/bsplines.f90
+@@ -69,7 +69,7 @@
+         ileft = lxt
+         return
+       end if
+-      if (lxt <= 1) then
++      if (lxt < 1) then
+         mflag = -1
+         ileft = 1
+         return

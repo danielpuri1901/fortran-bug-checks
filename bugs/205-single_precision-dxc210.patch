@@ -1,0 +1,14 @@
+kind: single_precision
+routine: dxc210
+change: _dp lost: z = 10.0_dp**(z - 1.0_dp)
+--- a/extended_range.f90
++++ b/extended_range.f90
+@@ -387,7 +387,7 @@
+     z = z/m
+     if (k > 0) then
+       j = ja + 1
+-      z = 10.0_dp**(z - 1.0_dp)
++      z = 10.0**(z - 1.0)
+     else
+       j = -ja
+       z = 10.0_dp**(-z)

@@ -1,0 +1,14 @@
+kind: limit
+routine: dxcon
+change: if (.not. abs(x) > 1.0_dp) then
+--- a/extended_range.f90
++++ b/extended_range.f90
+@@ -418,7 +418,7 @@
+         ix = ix + l
+       end if
+     else
+-      if (.not. abs(x) >= 1.0_dp) then
++      if (.not. abs(x) > 1.0_dp) then
+         x = x*radixl
+         ix = ix - l
+       end if

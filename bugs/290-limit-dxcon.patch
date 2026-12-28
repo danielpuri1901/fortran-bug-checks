@@ -1,0 +1,14 @@
+kind: limit
+routine: dxcon
+change: do while (.not. 10.0_dp*abs(x) <= b)
+--- a/extended_range.f90
++++ b/extended_range.f90
+@@ -479,7 +479,7 @@
+         ix = ix - ispace
+       end do
+     else
+-      do while (.not. 10.0_dp*abs(x) < b)
++      do while (.not. 10.0_dp*abs(x) <= b)
+         x = x/b
+         ix = ix + ispace
+       end do

@@ -1,0 +1,14 @@
+kind: limit
+routine: dxset
+change: if (.not. (1 < nrdplc*log2r .and. nrdplc*log2r <= 120)) then
+--- a/extended_range.f90
++++ b/extended_range.f90
+@@ -76,7 +76,7 @@
+     kmax = 2**(nbitsx - 1) - l2
+     nb = (nbitsx - 1)/2
+     mlg102 = 2**nb
+-    if (.not. (1 <= nrdplc*log2r .and. nrdplc*log2r <= 120)) then
++    if (.not. (1 < nrdplc*log2r .and. nrdplc*log2r <= 120)) then
+       call xermsg('SLATEC', 'DXSET', 'IMPROPER VALUE OF NRADPL', 204, 1)
+       ierror = 204
+       return

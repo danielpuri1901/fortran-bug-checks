@@ -1,0 +1,14 @@
+kind: limit
+routine: dxset
+change: do kk = 1, 20 - 1
+--- a/extended_range.f90
++++ b/extended_range.f90
+@@ -99,7 +99,7 @@
+       lg102x = 0
+       do j = 1, nb
+         ic = 0
+-        do kk = 1, 20
++        do kk = 1, 20 - 1
+           k = 21 - kk
+           it = 2*lgtemp(k) + ic
+           ic = it/1000

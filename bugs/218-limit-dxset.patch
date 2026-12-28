@@ -1,0 +1,14 @@
+kind: limit
+routine: dxset
+change: do ii = 1, 20 - 1
+--- a/extended_range.f90
++++ b/extended_range.f90
+@@ -86,7 +86,7 @@
+ 
+     ! ic gets the integer part, lgtemp the fraction of log10(iradx), radix 1000
+     ic = 0
+-    do ii = 1, 20
++    do ii = 1, 20 - 1
+       i = 21 - ii
+       it = log2r*log102(i) + ic
+       ic = it/1000

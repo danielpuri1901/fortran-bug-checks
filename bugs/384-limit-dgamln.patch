@@ -1,0 +1,14 @@
+kind: limit
+routine: dgamln
+change: do k = 2, 22 - 1
+--- a/log_gamma.f90
++++ b/log_gamma.f90
+@@ -100,7 +100,7 @@
+     if (.not. zp < wdtol) then
+       zsq = zp*zp
+       tst = t1*wdtol
+-      do k = 2, 22
++      do k = 2, 22 - 1
+         zp = zp*zsq
+         trm = cf(k)*zp
+         if (abs(trm) < tst) exit

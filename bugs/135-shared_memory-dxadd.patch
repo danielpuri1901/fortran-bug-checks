@@ -1,0 +1,13 @@
+kind: shared_memory
+routine: dxadd
+change: local copy of l
+--- a/extended_range.f90
++++ b/extended_range.f90
+@@ -131,6 +131,7 @@
+     integer, intent(out) :: ierror
+     real(dp) :: s, t
+     integer :: i, i1, i2, is, j, shift, nmax, k
++    integer :: l
+ 
+     ierror = 0
+     sum: block

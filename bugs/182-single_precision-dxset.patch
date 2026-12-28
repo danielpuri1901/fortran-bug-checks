@@ -1,0 +1,14 @@
+kind: single_precision
+routine: dxset
+change: _dp lost: if (dzerox == 0.0_dp) then
+--- a/extended_range.f90
++++ b/extended_range.f90
+@@ -52,7 +52,7 @@
+     nbitsf = log2r*nrdplc
+     radix = iradx
+     dlg10r = log10(radix)
+-    if (dzerox == 0.0_dp) then
++    if (dzerox == 0.0) then
+       lx = min((1 - iminex)/2, (imaxex - 1)/2)
+     else
+       lx = 0.5_dp*log10(dzerox)/dlg10r

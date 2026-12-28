@@ -1,0 +1,14 @@
+kind: limit
+routine: dgamln
+change: if (abs(trm) <= tst) exit
+--- a/log_gamma.f90
++++ b/log_gamma.f90
+@@ -103,7 +103,7 @@
+       do k = 2, 22
+         zp = zp*zsq
+         trm = cf(k)*zp
+-        if (abs(trm) < tst) exit
++        if (abs(trm) <= tst) exit
+         s = s + trm
+       end do
+     end if

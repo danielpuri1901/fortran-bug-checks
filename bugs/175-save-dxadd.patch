@@ -1,0 +1,23 @@
+kind: save
+routine: dxadd
+change: shift = -1 becomes an initial value
+--- a/extended_range.f90
++++ b/extended_range.f90
+@@ -130,7 +130,8 @@
+     integer, intent(inout) :: iz
+     integer, intent(out) :: ierror
+     real(dp) :: s, t
+-    integer :: i, i1, i2, is, j, shift, nmax, k
++    integer :: i, i1, i2, is, j, nmax, k
++    integer :: shift = -1
+ 
+     ierror = 0
+     sum: block
+@@ -192,7 +193,6 @@
+       else if (radixl*abs(t) >= 1.0_dp) then
+         shift = 0
+       else
+-        shift = -1
+       end if
+       do while (shift > 0 .and. i1 - shift < 0)
+         shift = shift - 1

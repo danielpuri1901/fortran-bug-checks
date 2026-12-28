@@ -1,0 +1,14 @@
+kind: limit
+routine: dxadj
+change: if (abs(x) > radixl) then
+--- a/extended_range.f90
++++ b/extended_range.f90
+@@ -253,7 +253,7 @@
+     if (x == 0.0_dp) then
+       ix = 0
+     else if (abs(x) >= 1.0_dp) then
+-      if (abs(x) >= radixl) then
++      if (abs(x) > radixl) then
+         x = x/rad2l
+         if (ix > 0) then
+           if (ix > kmax - l2) then

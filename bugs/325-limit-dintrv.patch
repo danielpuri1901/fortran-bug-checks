@@ -1,0 +1,14 @@
+kind: limit
+routine: dintrv
+change: if (ihi > lxt) then
+--- a/bsplines.f90
++++ b/bsplines.f90
+@@ -63,7 +63,7 @@
+     integer :: ihi, istep, middle
+ 
+     ihi = ilo + 1
+-    if (ihi >= lxt) then
++    if (ihi > lxt) then
+       if (x >= xt(lxt)) then
+         mflag = 1
+         ileft = lxt

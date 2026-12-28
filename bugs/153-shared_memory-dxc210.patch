@@ -1,0 +1,25 @@
+kind: shared_memory
+routine: dxc210
+change: nlg102 and mlg102 swapped
+--- a/extended_range.f90
++++ b/extended_range.f90
+@@ -350,7 +350,7 @@
+       z = 1.0_dp
+       return
+     end if
+-    m = mlg102
++    m = nlg102
+     ka = abs(k)
+     ka1 = ka/m
+     ka2 = mod(ka, m)
+@@ -359,8 +359,8 @@
+       ierror = 208
+       return
+     end if
+-    nm1 = nlg102 - 1
+-    np1 = nlg102 + 1
++    nm1 = mlg102 - 1
++    np1 = mlg102 + 1
+     it = ka2*lg102(np1)
+     ic = it/m
+     id = mod(it, m)

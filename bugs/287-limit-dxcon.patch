@@ -1,0 +1,14 @@
+kind: limit
+routine: dxcon
+change: do while (.not. b <= a*radix)
+--- a/extended_range.f90
++++ b/extended_range.f90
+@@ -451,7 +451,7 @@
+       itemp = itemp - 1
+       a = a/radix
+     end do
+-    do while (.not. b < a*radix)
++    do while (.not. b <= a*radix)
+       itemp = itemp + 1
+       a = a*radix
+     end do

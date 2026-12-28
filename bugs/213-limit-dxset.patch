@@ -1,0 +1,14 @@
+kind: limit
+routine: dxset
+change: if (lx <= 4) then
+--- a/extended_range.f90
++++ b/extended_range.f90
+@@ -60,7 +60,7 @@
+       lx = lx - 1
+     end if
+     l2 = 2*lx
+-    if (lx < 4) then
++    if (lx <= 4) then
+       call xermsg('SLATEC', 'DXSET', 'IMPROPER VALUE OF DZERO', 202, 1)
+       ierror = 202
+       return

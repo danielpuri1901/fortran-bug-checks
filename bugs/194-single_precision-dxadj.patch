@@ -1,0 +1,14 @@
+kind: single_precision
+routine: dxadj
+change: _dp lost: if (x == 0.0_dp) then
+--- a/extended_range.f90
++++ b/extended_range.f90
+@@ -250,7 +250,7 @@
+     integer, intent(out) :: ierror
+ 
+     ierror = 0
+-    if (x == 0.0_dp) then
++    if (x == 0.0) then
+       ix = 0
+     else if (abs(x) >= 1.0_dp) then
+       if (abs(x) >= radixl) then

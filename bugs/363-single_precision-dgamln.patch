@@ -1,0 +1,14 @@
+kind: single_precision
+routine: dgamln
+change: _dp lost: real(dp), parameter :: con = 1.83787706640934548e+00_dp
+--- a/log_gamma.f90
++++ b/log_gamma.f90
+@@ -58,7 +58,7 @@
+       3.47320283765002252e+11_dp, -1.23696021422692745e+13_dp, 4.88788064793079335e+14_dp, &
+       -2.13203339609193739e+16_dp]
+     ! log(2*pi)
+-    real(dp), parameter :: con = 1.83787706640934548e+00_dp
++    real(dp), parameter :: con = 1.83787706640934548e+00
+     real(dp) :: fln, fz, rln, s, tlg, trm, tst, t1, wdtol, zdmy, zinc, zm, zmin, zp, zsq
+     integer :: i, i1m, k, mz, nz
+ 

@@ -1,0 +1,14 @@
+kind: limit
+routine: dxset
+change: if (.not. (15 <= nbitsx .and. nbitsx < 63)) then
+--- a/extended_range.f90
++++ b/extended_range.f90
+@@ -68,7 +68,7 @@
+     l = lx
+     radixl = radix**l
+     rad2l = radixl**2
+-    if (.not. (15 <= nbitsx .and. nbitsx <= 63)) then
++    if (.not. (15 <= nbitsx .and. nbitsx < 63)) then
+       call xermsg('SLATEC', 'DXSET', 'IMPROPER VALUE OF NBITS', 203, 1)
+       ierror = 203
+       return

@@ -1,0 +1,15 @@
+kind: wrong_type
+routine: dintrv
+change: middle: integer -> real
+--- a/bsplines.f90
++++ b/bsplines.f90
+@@ -60,7 +60,8 @@
+     integer, intent(in) :: lxt
+     integer, intent(inout) :: ilo
+     integer, intent(out) :: ileft, mflag
+-    integer :: ihi, istep, middle
++    integer :: ihi, istep
++    real :: middle
+ 
+     ihi = ilo + 1
+     if (ihi >= lxt) then

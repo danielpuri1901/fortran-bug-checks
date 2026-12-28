@@ -1,0 +1,46 @@
+kind: shared_memory
+routine: dxset
+change: l and l2 swapped
+--- a/extended_range.f90
++++ b/extended_range.f90
+@@ -59,21 +59,21 @@
+       ! radix**(2*l) must not overflow; reduce l by 1 for further protection
+       lx = lx - 1
+     end if
+-    l2 = 2*lx
++    l = 2*lx
+     if (lx < 4) then
+       call xermsg('SLATEC', 'DXSET', 'IMPROPER VALUE OF DZERO', 202, 1)
+       ierror = 202
+       return
+     end if
+-    l = lx
+-    radixl = radix**l
++    l2 = lx
++    radixl = radix**l2
+     rad2l = radixl**2
+     if (.not. (15 <= nbitsx .and. nbitsx <= 63)) then
+       call xermsg('SLATEC', 'DXSET', 'IMPROPER VALUE OF NBITS', 203, 1)
+       ierror = 203
+       return
+     end if
+-    kmax = 2**(nbitsx - 1) - l2
++    kmax = 2**(nbitsx - 1) - l
+     nb = (nbitsx - 1)/2
+     mlg102 = 2**nb
+     if (.not. (1 <= nrdplc*log2r .and. nrdplc*log2r <= 120)) then
+@@ -110,12 +110,12 @@
+       lg102(i) = lg102x
+     end do
+ 
+-    if (nrdplc >= l) then
++    if (nrdplc >= l2) then
+       call xermsg('SLATEC', 'DXSET', 'NRADPL .GE. L', 205, 1)
+       ierror = 205
+       return
+     end if
+-    if (6*l > kmax) then
++    if (6*l2 > kmax) then
+       call xermsg('SLATEC', 'DXSET', '6*L .GT. KMAX', 206, 1)
+       ierror = 206
+       return

@@ -1,0 +1,13 @@
+kind: shared_memory
+routine: dxadj
+change: local copy of kmax
+--- a/extended_range.f90
++++ b/extended_range.f90
+@@ -248,6 +248,7 @@
+     real(dp), intent(inout) :: x
+     integer, intent(inout) :: ix
+     integer, intent(out) :: ierror
++    integer :: kmax
+ 
+     ierror = 0
+     if (x == 0.0_dp) then

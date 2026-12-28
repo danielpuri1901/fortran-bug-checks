@@ -1,0 +1,14 @@
+kind: single_precision
+routine: dxcon
+change: _dp lost: b = 10.0_dp**ispace
+--- a/extended_range.f90
++++ b/extended_range.f90
+@@ -446,7 +446,7 @@
+     end if
+     itemp = ispace/dlg10r
+     a = radix**itemp
+-    b = 10.0_dp**ispace
++    b = 10.0**ispace
+     do while (.not. a <= b)
+       itemp = itemp - 1
+       a = a/radix

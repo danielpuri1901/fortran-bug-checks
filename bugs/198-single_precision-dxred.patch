@@ -1,0 +1,14 @@
+kind: single_precision
+routine: dxred
+change: _dp lost: do while (.not. xa > 1.0_dp)
+--- a/extended_range.f90
++++ b/extended_range.f90
+@@ -304,7 +304,7 @@
+       ixa1 = ixa/l2
+       ixa2 = mod(ixa, l2)
+       if (ix < 0) then
+-        do while (.not. xa > 1.0_dp)
++        do while (.not. xa > 1.0)
+           xa = xa*rad2l
+           ixa1 = ixa1 + 1
+         end do

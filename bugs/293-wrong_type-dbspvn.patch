@@ -1,0 +1,15 @@
+kind: wrong_type
+routine: dbspvn
+change: l: integer -> real
+--- a/bsplines.f90
++++ b/bsplines.f90
+@@ -11,7 +11,8 @@
+     real(dp), intent(inout) :: vnikx(*), work(*)
+     integer, intent(inout) :: iwork
+     real(dp) :: vm, vmprev
+-    integer :: imjp1, ipj, jp1, jp1ml, l
++    integer :: imjp1, ipj, jp1, jp1ml
++    real :: l
+ 
+     if (k < 1) then
+       call xermsg('SLATEC', 'DBSPVN', 'K DOES NOT SATISFY K.GE.1', 2, 1)

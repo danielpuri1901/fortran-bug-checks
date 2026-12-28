@@ -1,0 +1,14 @@
+kind: single_precision
+routine: dgamln
+change: _dp lost: fln = fln - 3.0_dp
+--- a/log_gamma.f90
++++ b/log_gamma.f90
+@@ -84,7 +84,7 @@
+     rln = d1mach(5)*i1m
+     fln = min(rln, 20.0_dp)
+     fln = max(fln, 3.0_dp)
+-    fln = fln - 3.0_dp
++    fln = fln - 3.0
+     zm = 1.8000_dp + 0.3875_dp*fln
+     mz = zm + 1
+     zmin = mz

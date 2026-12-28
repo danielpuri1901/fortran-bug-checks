@@ -1,0 +1,22 @@
+kind: implicit_typing
+routine: dintrv
+change: xt: declaration and implicit none removed
+--- a/bsplines.f90
++++ b/bsplines.f90
+@@ -1,7 +1,6 @@
+ ! Modernized SLATEC DBSPVN and DINTRV. Same arithmetic order as original/.
+ module bsplines
+   use, intrinsic :: iso_fortran_env, only: dp => real64
+-  implicit none
+ 
+ contains
+ 
+@@ -56,7 +55,7 @@
+   end subroutine
+ 
+   subroutine dintrv(xt, lxt, x, ilo, ileft, mflag)
+-    real(dp), intent(in) :: xt(*), x
++    real(dp), intent(in) :: x
+     integer, intent(in) :: lxt
+     integer, intent(inout) :: ilo
+     integer, intent(out) :: ileft, mflag
