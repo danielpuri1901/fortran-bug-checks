@@ -29,6 +29,17 @@ They differ only in the inputs and call sequences that they use.
 | boundary | a short list per routine, made only from its documentation |
 | whole programs | SLATEC quick-check programs, which we did not write |
 
+Four limits follow from the design.
+
+- The random inputs have log-uniform magnitudes and indices, not uniform ones. This makes the baseline stronger.
+- Independent random calls cannot test state between calls. `DBSPVN` is only called with `INDEX=1` and `DINTRV` with `ILO=1`. This holds by construction, and it is the point of the baseline.
+- `DXSET` acts once per process, so the random check uses 100 processes with one random setup each.
+- None of the ten routines uses `EQUIVALENCE`. The shared-memory bugs are about `COMMON` only.
+
+A second measurement, not the main number, compares only what the quick-check programs print and their exit code.
+The main whole-program check is stricter than a user's view, because it logs the bits of every call that the program's library makes to the ten routines.
+We run the programs at print level 1 (quiet) and 3 (the most) for this measurement.
+
 All three checks are committed before the first bug is planted, and they do not change afterwards.
 A bug counts only if a separate search finds an input where its result differs from the original.
 

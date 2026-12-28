@@ -20,6 +20,10 @@ CHECKS = {  # name -> list of (program, argument, stdin)
     "boundary": [("boundary", str(c), "") for c in range(1, 18)],
     "programs": [(p, "", "1\n") for p in ("test10", "test12", "test31")],
 }
+# A second measurement, not one of the three checks: only what each quick-check
+# program prints and its exit code, as a user sees it. The number on stdin is the
+# print level KPRINT: 1 is quiet, 3 prints the most.
+PRINTED = {f"printed{k}": [(p, "", f"{k}\n") for p in ("test10", "test12", "test31")] for k in (1, 3)}
 
 
 def sh(cmd, cwd):
@@ -70,18 +74,33 @@ def run_one(build, job):
     with tempfile.TemporaryDirectory() as tmp:
         try:
             p = subprocess.run([build / prog, *([arg] if arg else [])], cwd=tmp, input=stdin.encode(),
-                               stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL, timeout=20)
-            status = p.returncode
+                               stdout=subprocess.PIPE, stderr=subprocess.DEVNULL, timeout=20)
+            status, printed = p.returncode, p.stdout
         except subprocess.TimeoutExpired:
-            status = "timeout"
+            status, printed = "timeout", b""
         log = pathlib.Path(tmp, "fort.77")
         # a runaway loop can write a huge log; the first 50 MB is enough to differ
-        return status, log.open("rb").read(50_000_000) if log.exists() else b""
+        return status, log.open("rb").read(50_000_000) if log.exists() else b"", printed
 
 
 def run_check(build, check):
+    """One (exit status, call log) per process: what a check compares."""
     with ThreadPoolExecutor(4) as pool:
-        return list(pool.map(lambda j: run_one(build, j), CHECKS[check]))
+        return [r[:2] for r in pool.map(lambda j: run_one(build, j), CHECKS[check])]
+
+
+def run_printed(build, name):
+    return [(status, printed) for status, _, printed in (run_one(build, j) for j in PRINTED[name])]
+
+
+def calls_per_routine(results):
+    total = dict.fromkeys(TARGETS, 0)
+    for _, log in results:
+        for line in log.split(b"\n"):
+            name = line.split(b" ", 1)[0].decode(errors="replace")
+            if name in total:
+                total[name] += 1
+    return total
 
 
 def show_first_difference(check, want, got):
@@ -99,6 +118,15 @@ def selftest(work):
     build_original(common, work / "original")
     want = {c: run_check(work / "original", c) for c in CHECKS}
     failed = False
+    wanted_print = {n: run_printed(work / "original", n) for n in PRINTED}
+    print("calls per routine  " + " ".join(f"{t:>8}" for t in TARGETS))
+    for check, results in want.items():
+        counts = calls_per_routine(results)
+        print(f"{check:18} " + " ".join(f"{counts[t]:8}" for t in TARGETS))
+        failed |= 0 in counts.values()  # every check must reach all ten routines
+    for name, results in wanted_print.items():
+        for job, (status, printed) in zip(PRINTED[name], results):
+            print(f"original {name} {job[0]}: exit {status}, {len(printed)} bytes printed")
     for check, results in want.items():
         for job, (status, log) in zip(CHECKS[check], results):
             if status != 0 or not log:
@@ -122,6 +150,10 @@ def selftest(work):
             print(f"{name:7} {check:9} calls {lines:9}  same as original: {same!s:5}  {'ok' if ok else 'FAIL'}")
             if name == "clean" and not same:
                 show_first_difference(check, want[check], got)
+        for printed, wanted in wanted_print.items():
+            same = run_printed(d, printed) == wanted
+            failed |= name == "clean" and not same
+            print(f"{name:7} {printed:9} same as original: {same}")
     sys.exit(1 if failed else 0)
 
 
