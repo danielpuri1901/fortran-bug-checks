@@ -1,5 +1,3 @@
-Work in progress, no results yet.
-
 # fortran-bug-checks
 
 Which check catches a harmless-looking bug in modernized Fortran?
@@ -17,6 +15,11 @@ An AI agent rewrote ten SLATEC routines in modern Fortran, then planted 390 bugs
 | SLATEC quick-check programs | 65 of 185 | 35.1% |
 
 Random tests did not catch everything, so the failure rule did not trigger.
+
+In the paper, the whole-program tests won and random tests missed the bug.
+Here the whole programs miss more than the random tests.
+One reason is size: the paper used 51 tests of a large package, and we used three small test programs.
+So "run the real program" helps only as far as the program reaches the changed code with the right values.
 
 Do not read 1.1% as a general property of boundary tests.
 The same agent wrote them and the bug generator, it knew the six kinds of bug at that time, and many planted bugs sit exactly on a boundary.
