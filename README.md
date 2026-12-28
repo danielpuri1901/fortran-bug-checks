@@ -37,7 +37,7 @@ Four limits follow from the design.
 - None of the ten routines uses `EQUIVALENCE`. The shared-memory bugs are about `COMMON` only.
 
 A second measurement, not the main number, compares only what the quick-check programs print and their exit code.
-The main whole-program check is stricter than a user's view, because it logs the bits of every call that the program's library makes to the ten routines.
+The main whole-program check is stricter than a user's view, because it logs the bits of the calls that the quick checks and SLATEC library code make into the ten routines, not calls between the ten.
 We run the programs at print level 1 (quiet) and 3 (the most) for this measurement.
 
 All three checks are committed before the first bug is planted, and they do not change afterwards.
@@ -58,6 +58,33 @@ A bug counts only if a separate search finds an input where its result differs f
 | Comparison | chemistry-relevant lines, bit for bit | output bits of every call to the ten routines | finer than printed output |
 
 Run settings: `-O1 -ffp-contract=off`, `-std=legacy` for the originals, `-std=f2008` for the modern code, and `-finit-integer=-858993460 -finit-real=snan -finit-logical=true` for both, so that a lost value gives the same result on every run.
+
+## How the bugs are planted
+
+These rules were written before the first bug existed.
+
+`tools/plant.py` applies each rule at every matching site in the four modules of `modern/`.
+One bug changes one thing: one statement, one declaration, or one name in one routine.
+Each bug is a patch file in `bugs/`.
+
+| Kind | Rule |
+| --- | --- |
+| wrong type | An integer that holds a packed, split or scaled value becomes default `REAL`, and in a second bug a 16-bit integer. |
+| implicit typing | One variable loses its declaration and its module loses `IMPLICIT NONE`, where the I-N rule gives the name another type or kind. |
+| shared memory | Two neighbours of the same type in a former `COMMON` block swap places in one routine, or one routine gets a local copy of a shared variable. |
+| SAVE | A needed `SAVE` is lost, or a local variable gets an initial value in its declaration and so keeps its value between calls. |
+| single precision | The constants of one statement lose `_dp`. |
+| limits | One loop limit or one size comparison is off by one. |
+
+A bug that does not compile is dropped and counted by rule.
+
+A bug counts only with a witness: a legal call, or sequence of calls, inside the documented contract, where the output bits differ from the original.
+A separate program (`tools/witness.f90`) searches for witnesses with its own seeds.
+A bug that one of the three checks catches also has a witness, and the results say how many the search missed.
+A bug without a witness is listed as "no difference found", which does not mean that it is harmless.
+
+The main number is the share that escapes each check, over all bugs with a witness.
+Limits and constants have many sites, so the results also give the share per kind and the plain mean over the six kinds.
 
 ## Third-party code and licenses
 
