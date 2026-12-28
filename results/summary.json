@@ -1,0 +1,227 @@
+{
+ "planted": 390,
+ "witness": {
+  "no difference found": 141,
+  "does not compile": 64,
+  "search": 182,
+  "check only": 3
+ },
+ "with_witness": 185,
+ "escaped": {
+  "random": 43,
+  "boundary": 2,
+  "programs": 65,
+  "printed1": 101,
+  "printed3": 84,
+  "random_rtol": 48
+ },
+ "share_escaped": {
+  "random": 0.2324,
+  "boundary": 0.0108,
+  "programs": 0.3514,
+  "printed1": 0.5459,
+  "printed3": 0.4541,
+  "random_rtol": 0.2595
+ },
+ "by_kind": {
+  "wrong_type": {
+   "planted": 106,
+   "does_not_compile": 35,
+   "no_difference_found": 49,
+   "with_witness": 22,
+   "escaped": {
+    "random": 1,
+    "boundary": 0,
+    "programs": 12,
+    "printed1": 19,
+    "printed3": 15,
+    "random_rtol": 1
+   }
+  },
+  "implicit_typing": {
+   "planted": 45,
+   "does_not_compile": 26,
+   "no_difference_found": 5,
+   "with_witness": 14,
+   "escaped": {
+    "random": 1,
+    "boundary": 0,
+    "programs": 2,
+    "printed1": 4,
+    "printed3": 4,
+    "random_rtol": 5
+   }
+  },
+  "shared_memory": {
+   "planted": 54,
+   "does_not_compile": 0,
+   "no_difference_found": 1,
+   "with_witness": 53,
+   "escaped": {
+    "random": 0,
+    "boundary": 1,
+    "programs": 4,
+    "printed1": 7,
+    "printed3": 4,
+    "random_rtol": 0
+   }
+  },
+  "save": {
+   "planted": 21,
+   "does_not_compile": 0,
+   "no_difference_found": 6,
+   "with_witness": 15,
+   "escaped": {
+    "random": 0,
+    "boundary": 0,
+    "programs": 5,
+    "printed1": 11,
+    "printed3": 10,
+    "random_rtol": 0
+   }
+  },
+  "single_precision": {
+   "planted": 52,
+   "does_not_compile": 3,
+   "no_difference_found": 46,
+   "with_witness": 3,
+   "escaped": {
+    "random": 1,
+    "boundary": 0,
+    "programs": 0,
+    "printed1": 0,
+    "printed3": 0,
+    "random_rtol": 2
+   }
+  },
+  "limit": {
+   "planted": 112,
+   "does_not_compile": 0,
+   "no_difference_found": 34,
+   "with_witness": 78,
+   "escaped": {
+    "random": 40,
+    "boundary": 1,
+    "programs": 42,
+    "printed1": 60,
+    "printed3": 51,
+    "random_rtol": 40
+   }
+  }
+ },
+ "only_one_check_catches": {
+  "random": [
+   "152",
+   "228"
+  ],
+  "boundary": [
+   "062",
+   "233",
+   "234",
+   "236",
+   "238",
+   "239",
+   "240",
+   "243",
+   "244",
+   "245",
+   "249",
+   "250",
+   "251",
+   "252",
+   "254",
+   "256",
+   "257",
+   "259",
+   "260",
+   "265",
+   "269",
+   "270",
+   "272",
+   "273",
+   "280",
+   "281",
+   "283",
+   "334",
+   "335",
+   "345",
+   "378"
+  ],
+  "programs": []
+ },
+ "no_check_catches": [],
+ "random_misses": [
+  "062",
+  "233",
+  "234",
+  "235",
+  "236",
+  "238",
+  "239",
+  "240",
+  "243",
+  "244",
+  "245",
+  "249",
+  "250",
+  "251",
+  "252",
+  "254",
+  "256",
+  "257",
+  "259",
+  "260",
+  "265",
+  "269",
+  "270",
+  "272",
+  "273",
+  "280",
+  "281",
+  "283",
+  "318",
+  "319",
+  "320",
+  "326",
+  "328",
+  "330",
+  "331",
+  "332",
+  "334",
+  "335",
+  "336",
+  "345",
+  "361",
+  "378",
+  "380"
+ ],
+ "gfortran_warns": 56,
+ "caught_how": {
+  "random": {
+   "bits": 121,
+   "missed": 43,
+   "time": 14,
+   "crash": 7
+  },
+  "boundary": {
+   "bits": 170,
+   "time": 9,
+   "missed": 2,
+   "crash": 4
+  },
+  "programs": {
+   "bits": 87,
+   "missed": 65,
+   "time": 27,
+   "crash": 6
+  }
+ },
+ "mean_share_over_kinds": {
+  "random": 0.1605,
+  "boundary": 0.0053,
+  "programs": 0.2726,
+  "printed1": 0.464,
+  "printed3": 0.3939,
+  "random_rtol": 0.2637
+ }
+}
