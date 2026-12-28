@@ -91,10 +91,20 @@ subroutine dbspvn(t, jhigh, k, index, x, ileft, vnikx, work, iwork)
   use result_log
   implicit none
   double precision :: t(*), x, vnikx(*), work(*)
-  integer :: jhigh, k, index, ileft, iwork
+  integer :: jhigh, k, index, ileft, iwork, before
+  logical :: valid
+  valid = k >= 1 .and. jhigh >= 1 .and. jhigh <= k .and. index >= 1 .and. index <= 2
+  if (valid) valid = x >= t(ileft) .and. x <= t(ileft + 1)
+  before = iwork
   call impl_dbspvn(t, jhigh, k, index, x, ileft, vnikx, work, iwork)
-  call tag('dbspvn'); call note([iwork])
-  if (iwork >= 1 .and. iwork <= k) call note(vnikx(1:iwork))
+  call tag('dbspvn')
+  if (.not. valid) then
+    ! IWORK may be an unset variable of the caller; only a change to it counts
+    call note([iwork - before])
+  else
+    call note([iwork])
+    if (iwork >= 1 .and. iwork <= k) call note(vnikx(1:iwork))
+  end if
 end subroutine
 
 subroutine dintrv(xt, lxt, x, ilo, ileft, mflag)

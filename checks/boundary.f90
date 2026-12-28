@@ -25,7 +25,8 @@ program boundary_check
   ! DXSET good values: the defaults and the ends of each range
   case (7); call extended(0, 0, 0d0, 0)
   case (8); call extended(2, 1, 0d0, 15)
-  case (9); call extended(4, 53, 0d0, 31)
+  ! a radix other than the machine's own needs DZERO, see random.f90
+  case (9); call extended(4, 53, 1d300, 31)
   case (10); call extended(8, 40, 1d300, 0)
   case (11); call extended(16, 30, 1d300, 0)
   case (12); call extended(2, 120, 0d0, 0)

@@ -73,7 +73,10 @@ contains
     if (pick(0, 1) == 1) then
       irad = 2**pick(1, 4)
       if (pick(0, 1) == 1) nradpl = pick(1, 120/nint(log(dble(irad))/log(2d0)))
-      if (pick(0, 1) == 1) dzero = 10d0**uniform(20d0, 307d0)
+      ! With DZERO = 0, DXSET takes the exponent range from I1MACH, which counts
+      ! in base 2. Any other IRAD then breaks the documented rule that the four
+      ! constants describe one computer, and RAD2L overflows.
+      if (pick(0, 1) == 1 .or. irad /= 2) dzero = 10d0**uniform(20d0, 307d0)
       if (pick(0, 1) == 1) nbits = pick(15, 31)
     end if
     call dxset(irad, nradpl, dzero, nbits, ierr)

@@ -3,7 +3,7 @@
 
   run.py selftest   the clean modern version passes and a broken one is caught
 """
-import pathlib, shutil, subprocess, sys, tempfile
+import pathlib, re, shutil, subprocess, sys, tempfile
 from concurrent.futures import ThreadPoolExecutor
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
@@ -26,8 +26,8 @@ CHECKS = {  # name -> list of (program, argument, stdin)
 PRINTED = {f"printed{k}": [(p, "", f"{k}\n") for p in ("test10", "test12", "test31")] for k in (1, 3)}
 
 
-def sh(cmd, cwd):
-    subprocess.run([str(c) for c in cmd], cwd=cwd, check=True)
+def sh(cmd, cwd, quiet=False):
+    subprocess.run([str(c) for c in cmd], cwd=cwd, check=True, stdout=subprocess.DEVNULL if quiet else None)
 
 
 def fc(flags, sources, cwd):
@@ -48,20 +48,20 @@ def build_common(d):
     fc(BASE, [ROOT / "checks" / f"{n}.f90" for n in ("shim", "random", "boundary")], d)
 
 
-def link(common, impl, out):
+def link(common, impl, out, extra=()):
     for prog in ("random", "boundary", "test10", "test12", "test31"):
-        sh(["gfortran", common / f"{prog}.o", common / "shim.o", *impl,
+        sh(["gfortran", *extra, common / f"{prog}.o", common / "shim.o", *impl,
             common / "libslatec.a", "-o", out / prog], out)
 
 
-def build_original(common, d):
+def build_original(common, d, extra=()):
     d.mkdir()
-    objs = fc(F77 + FILL, [ROOT / "original" / f"{n}.f" for n in TARGETS], d)
+    objs = fc(F77 + FILL + list(extra), [ROOT / "original" / f"{n}.f" for n in TARGETS], d)
     # the shim owns the plain names, so the originals get an impl_ prefix
     renames = [a for n in TARGETS for a in ("--redefine-sym", f"{n}_=impl_{n}_")]
     for o in objs:
         sh(["objcopy", *renames, o], d)
-    link(common, objs, d)
+    link(common, objs, d, extra)
 
 
 def build_modern(common, d):
@@ -93,14 +93,20 @@ def run_printed(build, name):
     return [(status, printed) for status, _, printed in (run_one(build, j) for j in PRINTED[name])]
 
 
-def calls_per_routine(results):
-    total = dict.fromkeys(TARGETS, 0)
-    for _, log in results:
-        for line in log.split(b"\n"):
-            name = line.split(b" ", 1)[0].decode(errors="replace")
-            if name in total:
-                total[name] += 1
-    return total
+def count_calls(common, d):
+    """How often each check enters each routine, internal calls included (gcov)."""
+    build_original(common, d, ["--coverage"])
+    counts = {}
+    for check in CHECKS:
+        for f in d.glob("*.gcda"):
+            f.unlink()
+        run_check(d, check)
+        counts[check] = dict.fromkeys(TARGETS, 0)
+        for t in TARGETS:
+            sh(["gcov", "-b", ROOT / "original" / f"{t}.f", "-o", d], d, quiet=True)
+            found = re.search(rf"^function {t}_ called (\d+)", (d / f"{t}.f.gcov").read_text(), re.M)
+            counts[check][t] = int(found.group(1)) if found else 0
+    return counts
 
 
 def show_first_difference(check, want, got):
@@ -120,8 +126,7 @@ def selftest(work):
     failed = False
     wanted_print = {n: run_printed(work / "original", n) for n in PRINTED}
     print("calls per routine  " + " ".join(f"{t:>8}" for t in TARGETS))
-    for check, results in want.items():
-        counts = calls_per_routine(results)
+    for check, counts in count_calls(common, work / "coverage").items():
         print(f"{check:18} " + " ".join(f"{counts[t]:8}" for t in TARGETS))
         failed |= 0 in counts.values()  # every check must reach all ten routines
     for name, results in wanted_print.items():
