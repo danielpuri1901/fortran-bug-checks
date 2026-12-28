@@ -222,6 +222,13 @@ def warnings_of(d, scratch):
     return collections.Counter(re.sub(r"at \(\d\)|line \d+", "", w) for w in found)
 
 
+def first_error(d, scratch):
+    out = subprocess.run(["gfortran", "-c", *F90, *[str(d / f"{n}.f90") for n in MODERN]],
+                         cwd=scratch, capture_output=True, text=True).stderr
+    found = re.search(r"^(?:Fatal )?Error: (.*)$", out, re.M)
+    return re.sub(r" at \(\d\)", "", found[1]) if found else "link error"
+
+
 def read_patch(path):
     text = path.read_text()
     head = dict(line.split(": ", 1) for line in text.split("\n---")[0].split("\n"))
@@ -264,6 +271,7 @@ def measure(work, shard, shards):
             link_witness(d)
         except subprocess.CalledProcessError:
             row["witness"] = "does not compile"
+            row["error"] = first_error(d, work / "warn")
             continue
         row["warns"] = int(bool(warnings_of(d, work / "warn") - clean_warnings))
         for name, jobs in CHECKS.items():
@@ -288,7 +296,7 @@ def measure(work, shard, shards):
 
 
 COLUMNS = ("id kind routine change file lines witness witness_seed random boundary programs "
-           "printed1 printed3 random_rtol warns").split()
+           "printed1 printed3 random_rtol warns error").split()
 
 
 def report():
@@ -334,6 +342,9 @@ def report():
     with_bugs = [k for k in summary["by_kind"].values() if k["with_witness"]]
     summary["mean_share_over_kinds"] = {
         m: round(sum(k["escaped"][m] / k["with_witness"] for k in with_bugs) / len(with_bugs), 4) for m in measures}
+    with open(ROOT / "random_misses.csv", newline="") as f:
+        explained = [r["id"] for r in csv.DictReader(f)]
+    assert explained == summary["random_misses"], "random_misses.csv must explain exactly these bugs"
     (results / "summary.json").write_text(json.dumps(summary, indent=1) + "\n")
     print(json.dumps(summary, indent=1))
 
