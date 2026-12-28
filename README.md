@@ -41,6 +41,8 @@ The main whole-program check is stricter than a user's view, because it logs the
 We run the programs at print level 1 (quiet) and 3 (the most) for this measurement.
 
 All three checks are committed before the first bug is planted, and they do not change afterwards.
+They are frozen at commit [`0ed29a8`](https://github.com/danielpuri1901/fortran-bug-checks/commit/0ed29a8), where the clean modern code first gave the same bits as the original ([run](https://github.com/danielpuri1901/fortran-bug-checks/actions/runs/52273455438)).
+No bug was planted before it.
 A bug counts only if a separate search finds an input where its result differs from the original.
 
 ## The paper and this experiment
