@@ -32,6 +32,20 @@ They differ only in the inputs and call sequences that they use.
 All three checks are committed before the first bug is planted, and they do not change afterwards.
 A bug counts only if a separate search finds an input where its result differs from the original.
 
+## The paper and this experiment
+
+| Item | Paper | Here | Gap |
+| --- | --- | --- | --- |
+| Code | GAMESS integral routines, 56,448 lines | ten SLATEC routines | far smaller, and numerical library code, not a chemistry kernel |
+| Who rewrites | AI agents | one rewrite by an AI agent | this does not measure a translator |
+| Bugs | the defects that happened | planted, six kinds | planted bugs are not a sample of real defects |
+| Random check | about 10,000 trials per synthetic driver | 10,000 independent calls per routine, fixed seed | same idea |
+| Extra check | none | boundary cases from the documentation | new here |
+| Whole programs | 49 standard tests and 2 more calculations | SLATEC quick-check programs | much smaller programs |
+| Comparison | chemistry-relevant lines, bit for bit | output bits of every call to the ten routines | finer than printed output |
+
+Run settings: `-O1 -ffp-contract=off`, `-std=legacy` for the originals, `-std=f2008` for the modern code, and `-finit-integer=-858993460 -finit-real=snan -finit-logical=true` for both, so that a lost value gives the same result on every run.
+
 ## Third-party code and licenses
 
 | Files | Source | License |
@@ -44,6 +58,9 @@ The guide says: "The Library is in the public domain and distributed by the Ener
 The third-party files are unchanged.
 Their author names stay in their prologues.
 Every prologue names SLATEC as its library, and no file carries a copyright or license notice of its own.
+The prologues of `DBSPVN` and `DINTRV` say that Carl de Boor wrote them and D. E. Amos modified them.
+The other routines are by Amos (`DGAMLN`), Lozier and Smith (the six extended-range routines) and Jones (`J4SAVE`).
+`support/machine.f90` is ours, because SLATEC ships its machine constants commented out.
 
 Our own code is under the MIT license.
 
