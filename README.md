@@ -1,5 +1,28 @@
 # fortran-bug-checks
 
+**Which tests catch the bugs that slip in when old code is rewritten?**
+
+A lot of science still runs on old Fortran code.
+When somebody rewrites it, a small mistake can change the results, and nobody notices.
+In this project, an AI agent rewrote ten old math routines.
+Then it added bugs on purpose, and 185 of them changed a result.
+
+**Result:**
+
+| Test | Bugs missed, of 185 |
+|---|---|
+| edge cases from the manual | 2 |
+| 10,000 random inputs per routine | 43 |
+| the test programs that come with the library | 65 |
+
+**Why Fortran:** Fortran is from 1957 and is one of the oldest languages still in use.
+The European weather center makes its forecasts with it.
+
+**Limit:** the same AI agent wrote the bugs and the edge cases, so the 2 looks better than it is.
+
+<details>
+<summary>How to run it, all numbers, and how it was tested</summary>
+
 Which check catches a harmless-looking bug in modernized Fortran?
 
 ## Result
@@ -227,3 +250,5 @@ Our own code is under the MIT license.
 Those projects translate code.
 This one does not judge a translator.
 It measures the checks: it plants known bugs and counts which checks miss them.
+
+</details>
