@@ -1,24 +1,15 @@
 # fortran-bug-checks
 
-**Which tests catch the bugs that slip in when old code is rewritten?**
+**Mutation testing of modernized Fortran code (Fortran)**
 
-A lot of science still runs on old Fortran code.
-When somebody rewrites it, a small mistake can change the results, and nobody notices.
-In this project, an AI agent rewrote ten old math routines.
-Then it added bugs on purpose, and 185 of them changed a result.
+Mutation testing puts small bugs into working code and counts how many of them the tests catch.
+Here, the code is ten old math routines from the SLATEC library that an AI agent rewrote in modern Fortran.
+A lot of scientific software still runs on Fortran, for example weather forecasts.
+When it is modernized, small bugs can change the results without an error message.
 
-**Result:**
-
-| Test | Bugs missed, of 185 |
-|---|---|
-| edge cases from the manual | 2 |
-| 10,000 random inputs per routine | 43 |
-| the test programs that come with the library | 65 |
-
-**Why Fortran:** Fortran is from 1957 and is one of the oldest languages still in use.
-The European weather center makes its forecasts with it.
-
-**Limit:** the same AI agent wrote the bugs and the edge cases, so the 2 looks better than it is.
+I compared three kinds of tests on 185 bugs that change a result.
+Random tests missed 43, the library's own test programs missed 65, and boundary tests missed 2.
+The same AI agent wrote the bugs and the boundary tests, so the 2 looks better than it is.
 
 <details>
 <summary>How to run it, all numbers, and how it was tested</summary>
